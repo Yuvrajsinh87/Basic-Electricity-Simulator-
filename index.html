@@ -25,7 +25,7 @@
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
-            line-height: 1.5;
+            line-height: 1.55;
             padding-bottom: 40px;
             overflow-x: hidden;
         }
@@ -107,12 +107,24 @@
             font-size: 1.05rem;
             font-weight: 700;
             color: #fff;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
+        }
+        .theory-note {
+            background: #0f172a;
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 11px 13px;
+            margin-bottom: 12px;
+            font-size: 0.86rem;
+            color: #cbd5e1;
+        }
+        .theory-note strong {
+            color: #fbbf24;
         }
         .canvas-box {
             width: 100%;
@@ -127,11 +139,11 @@
             width: 100%;
             max-width: 100%;
         }
-        #canvas-ohm { height: 310px; }
-        #canvas-acdc { height: 380px; }
-        #canvas-circuit5 { height: 410px; }
-        #canvas-sp { height: 480px; }
-        #canvas-car3d { height: 420px; }
+        #canvas-ohm { height: 300px; }
+        #canvas-acdc { height: 360px; }
+        #canvas-circuit5 { height: 390px; }
+        #canvas-sp { height: 460px; }
+        #canvas-car2d { height: 420px; }
 
         .controls-grid {
             display: grid;
@@ -252,7 +264,7 @@
     <button class="tab-btn" onclick="switchTab(1)">૨. AC અને DC કરન્ટ</button>
     <button class="tab-btn" onclick="switchTab(2)">૩. સર્કિટના ૫ ભાગો & ફ્યુઝ</button>
     <button class="tab-btn" onclick="switchTab(3)">૪. શ્રેણી અને સમાંતર</button>
-    <button class="tab-btn" onclick="switchTab(4)">૫. ઓટોમોબાઈલ (3D)</button>
+    <button class="tab-btn" onclick="switchTab(4)">૫. ઓટોમોબાઈલ વાયરિંગ</button>
     <button class="tab-btn" onclick="switchTab(5)">૬. પ્રેક્ટિસ ટેસ્ટ (MCQ)</button>
 </nav>
 
@@ -268,6 +280,10 @@
                     <button class="btn" id="solve-V" onclick="setOhmSolve('V')">વોલ્ટેજ (V) શોધો</button>
                     <button class="btn" id="solve-R" onclick="setOhmSolve('R')">અવરોધ (R) શોધો</button>
                 </div>
+            </div>
+
+            <div class="theory-note">
+                <strong>તાલીમાર્થી નોંધ:</strong> અચળ તાપમાને કોઈ વાહકમાંથી વહેતો વીજપ્રવાહ (I) તેના છેડા વચ્ચેના વોલ્ટેજ (V) ના સમપ્રમાણમાં અને અવરોધ (R) ના વ્યસ્ત પ્રમાણમાં હોય છે. સૂત્રો: <strong>I = V ÷ R</strong>, <strong>V = I × R</strong>, <strong>R = V ÷ I</strong>. વોલ્ટેજ વધે તો કરન્ટ વધે અને અવરોધ વધે તો કરન્ટ ઘટે.
             </div>
 
             <div class="ohm-banner">
@@ -300,7 +316,7 @@
             </div>
 
             <div class="canvas-box">
-                <canvas id="canvas-ohm" data-fixed-h="310"></canvas>
+                <canvas id="canvas-ohm" data-fixed-h="300"></canvas>
             </div>
 
             <div class="controls-grid">
@@ -331,12 +347,11 @@
                     <button class="btn btn-warning" id="ac-pause-btn" onclick="toggleAcPause()">રોકો (Pause)</button>
                 </div>
             </div>
-            <p style="font-size:0.86rem; color:#cbd5e1; margin-bottom:12px;">
-                <strong>AC કરન્ટ (50 Hz):</strong> સમય સાથે સતત દિશા બદલે છે (+ અને - અર્ધચક્ર), તેથી ઇલેક્ટ્રોન્સ આગળ-પાછળ ધ્રુજે છે.<br>
-                <strong>DC કરન્ટ (0 Hz):</strong> હંમેશા એક જ દિશામાં વહે છે (બેટરી સપ્લાય), તેથી તેનો ગ્રાફ સીધી રેખા આવે છે.
-            </p>
+            <div class="theory-note">
+                <strong>તાલીમાર્થી નોંધ:</strong> <strong>AC (Alternating Current):</strong> સમય સાથે પોલેરિટી (+ / -) અને દિશા બદલે છે (ભારતમાં 50 Hz). <strong>DC (Direct Current):</strong> હંમેશા એક જ દિશામાં વહે છે (0 Hz). ઓટોમોબાઈલ બેટરી (12V / 24V) DC કરન્ટ આપે છે, જ્યારે ઘરેલુ મેઇન્સ AC હોય છે.
+            </div>
             <div class="canvas-box">
-                <canvas id="canvas-acdc" data-fixed-h="380"></canvas>
+                <canvas id="canvas-acdc" data-fixed-h="360"></canvas>
             </div>
         </div>
     </section>
@@ -352,8 +367,12 @@
                 </div>
             </div>
 
+            <div class="theory-note">
+                <strong>તાલીમાર્થી નોંધ:</strong> સર્કિટના ૫ ભાગો: (૧) સોર્સ (બેટરી), (૨) સેફ્ટી ડિવાઇસ (ફ્યુઝ), (૩) કંટ્રોલિંગ ડિવાઇસ (સ્વીચ), (૪) કન્ઝ્યુમિંગ ડિવાઇસ (લોડ/બલ્બ), અને (૫) કન્ડક્ટિંગ ડિવાઇસ (વાયર). ઇલેક્ટ્રોન <strong>(-) થી (+)</strong> તરફ વહે છે. શોર્ટ સર્કિટમાં અવરોધ ઘટતા કરન્ટ અચાનક વધે છે અને યોગ્ય રેટિંગનો ફ્યુઝ ઓગળીને સર્કિટ બચાવે છે.
+            </div>
+
             <div class="canvas-box">
-                <canvas id="canvas-circuit5" data-fixed-h="410"></canvas>
+                <canvas id="canvas-circuit5" data-fixed-h="390"></canvas>
             </div>
 
             <div class="controls-grid">
@@ -392,51 +411,52 @@
                 <span>૪. શ્રેણી (Series) અને સમાંતર (Parallel) સર્કિટ</span>
                 <button class="btn btn-danger" id="btn-sp-fault" onclick="toggleSpFault()">બલ્બ-૧ તોડો (Open Fault ટેસ્ટ)</button>
             </div>
-            <p style="font-size:0.86rem; color:#cbd5e1; margin-bottom:12px;">
-                <strong>શ્રેણી (Series):</strong> એક બલ્બ ઉડે તો આખી સર્કિટ બંધ થાય.<br>
-                <strong>સમાંતર (Parallel):</strong> એક બલ્બ ઉડે તો પણ બીજો બલ્બ પૂર્ણ પ્રકાશ (12V) સાથે ચાલુ રહે.
-            </p>
+            <div class="theory-note">
+                <strong>તાલીમાર્થી નોંધ:</strong> <strong>શ્રેણી (Series)</strong> માં દરેક લોડમાં કરન્ટ સમાન રહે છે, વોલ્ટેજ વહેંચાય છે અને એક લોડ ખુલ્લો પડે તો આખી સર્કિટ બંધ થાય. <strong>સમાંતર (Parallel)</strong> માં દરેક લોડને પૂરો સપ્લાય વોલ્ટેજ મળે છે અને એક બલ્બ ઉડે તો પણ બીજો બલ્બ ચાલુ રહે છે (વાહનોના લાઈટિંગમાં સમાંતર જોડાણ વપરાય છે).
+            </div>
             <div class="canvas-box">
-                <canvas id="canvas-sp" data-fixed-h="480"></canvas>
+                <canvas id="canvas-sp" data-fixed-h="460"></canvas>
             </div>
         </div>
     </section>
 
-    <!-- TAB 5: 3D AUTOMOBILE WIRING & EARTHING -->
+    <!-- TAB 5: REALISTIC 2D AUTOMOBILE WIRING LAYOUT -->
     <section id="tab-4" class="tab-panel">
         <div class="card">
             <div class="card-title">
-                <span>૫. ઓટોમોબાઈલ વાયરિંગ અને ચેસીસ અર્થિંગ (3D)</span>
+                <span>૫. વાસ્તવિક ઓટોમોબાઈલ વાયરિંગ લેઆઉટ (2D Top Schematic)</span>
                 <div class="btn-group" style="margin-top:0;">
-                    <button class="btn" onclick="zoomCar(-0.15)">ઝૂમ -</button>
-                    <button class="btn" onclick="zoomCar(0.15)">ઝૂમ +</button>
-                    <button class="btn" onclick="resetCarView()">રીસેટ</button>
+                    <button class="btn btn-warning" id="btn-horn-toggle" onclick="toggleHorn()">📯 હોર્ન: OFF</button>
+                    <button class="btn" id="btn-headlight" onclick="toggleHeadlight()">💡 હેડલાઈટ: OFF</button>
                 </div>
             </div>
 
+            <div class="theory-note">
+                <strong>તાલીમાર્થી નોંધ:</strong> વાહનોમાં સામાન્ય રીતે <strong>સિંગલ પોલ (Single Pole / Chassis Earth)</strong> વાયરિંગ વપરાય છે, જેમાં પોઝિટિવ (+) સપ્લાય ફ્યુઝ અને સ્વીચ દ્વારા લોડ (હેડલાઈટ / હોર્ન) સુધી જાય છે અને નેગેટિવ (-) રિટર્ન માટે વાહનની <strong>ધાતુની ચેસીસ/બોડી</strong> વપરાય છે. જો અર્થ બોલ્ટ ઢીલો હોય અથવા કાટ લાગેલો હોય તો સર્કિટ અધૂરી રહે છે અને લોડ કામ કરતું નથી.
+            </div>
+
             <div class="canvas-box">
-                <canvas id="canvas-car3d" data-fixed-h="420"></canvas>
+                <canvas id="canvas-car2d" data-fixed-h="420"></canvas>
             </div>
 
             <div class="controls-grid">
                 <div class="control-item">
-                    <label><span>વાહનના ઉપકરણો ચલાવો</span></label>
+                    <label><span>ઇગ્નિશન / કંટ્રોલ સ્વીચ</span></label>
                     <div class="btn-group">
-                        <button class="btn btn-warning" onmousedown="pressHorn(true)" onmouseup="pressHorn(false)" ontouchstart="pressHorn(true)" ontouchend="pressHorn(false)">📯 હોર્ન દબાવો</button>
-                        <button class="btn" id="btn-headlight" onclick="toggleHeadlight()">💡 હેડલાઈટ: OFF</button>
+                        <button class="btn btn-success" id="btn-ign-sw" onclick="toggleIgnitionSwitch()">સ્વીચ: ON</button>
                     </div>
                 </div>
                 <div class="control-item">
-                    <label><span>વાયરિંગ પ્રકાર</span></label>
+                    <label><span>વાયરિંગ પદ્ધતિ</span></label>
                     <div class="btn-group">
-                        <button class="btn active" id="btn-pole-single" onclick="setPoleType('single')">સિંગલ પોલ (ચેસીસ)</button>
-                        <button class="btn" id="btn-pole-double" onclick="setPoleType('double')">ડબલ પોલ (૨ વાયર)</button>
+                        <button class="btn active" id="btn-pole-single" onclick="setPoleType('single')">સિંગલ પોલ (ચેસીસ અર્થ)</button>
+                        <button class="btn" id="btn-pole-double" onclick="setPoleType('double')">ડબલ પોલ (અલગ - વાયર)</button>
                     </div>
                 </div>
                 <div class="control-item">
-                    <label><span>ચેસીસ અર્થિંગ ફોલ્ટ</span></label>
+                    <label><span>ચેસીસ અર્થિંગ કન્ડિશન</span></label>
                     <div class="btn-group">
-                        <button class="btn btn-danger" id="btn-earth-fault" onclick="toggleEarthFault()">⚠️ અર્થ વાયર કાપો</button>
+                        <button class="btn btn-danger" id="btn-earth-fault" onclick="toggleEarthFault()">⚠️ અર્થ ફોલ્ટ (કાટ/કટ)</button>
                     </div>
                 </div>
             </div>
@@ -449,6 +469,10 @@
             <div class="card-title">
                 <span>૬. પ્રેક્ટિસ ટેસ્ટ લેબ — ITI મિકેનિક ડીઝલ MCQ</span>
                 <button class="btn btn-primary" onclick="startNewQuiz()">🔄 નવી રેન્ડમ ટેસ્ટ</button>
+            </div>
+
+            <div class="theory-note">
+                <strong>તાલીમાર્થી નોંધ:</strong> દરેક ટેસ્ટમાં રેન્ડમ પ્રશ્નો આવે છે. જવાબ પસંદ કર્યા બાદ નીચે આપેલી સમજૂતી વાંચો જેથી પરીક્ષામાં ખ્યાલ સ્પષ્ટ રહે.
             </div>
 
             <div id="quiz-container">
@@ -634,7 +658,7 @@ function drawOhmCanvas() {
     ctx.clearRect(0, 0, w, h);
 
     const padX = Math.max(42, Math.min(90, w * 0.13));
-    const leftX = padX, rightX = w - padX, topY = 58, botY = h - 50;
+    const leftX = padX, rightX = w - padX, topY = 54, botY = h - 48;
 
     ctx.strokeStyle = '#b45309';
     ctx.lineWidth = 8;
@@ -656,12 +680,12 @@ function drawOhmCanvas() {
     ctx.fillStyle = '#1e293b';
     ctx.strokeStyle = '#64748b';
     ctx.lineWidth = 2;
-    ctx.fillRect(leftX - 28, midY - 38, 56, 76);
-    ctx.strokeRect(leftX - 28, midY - 38, 56, 76);
+    ctx.fillRect(leftX - 28, midY - 36, 56, 72);
+    ctx.strokeRect(leftX - 28, midY - 36, 56, 72);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('બેટરી', leftX, midY - 8);
+    ctx.fillText('બેટરી', leftX, midY - 6);
     ctx.fillStyle = '#f87171';
     ctx.fillText((ohmPractice && ohmSolve === 'V') ? '??? V' : ohmV + 'V', leftX, midY + 12);
 
@@ -677,17 +701,17 @@ function drawOhmCanvas() {
     ctx.stroke();
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('R: ' + ((ohmPractice && ohmSolve === 'R') ? '???' : ohmR + ' Ω'), midX, topY - 19);
+    ctx.fillText('R: ' + ((ohmPractice && ohmSolve === 'R') ? '???' : ohmR + ' Ω'), midX, topY - 18);
 
     const brightness = Math.min(1, (ohmV * ohmI) / 72);
     if (brightness > 0.05) {
         ctx.beginPath();
-        ctx.arc(rightX, midY, 40 + brightness * 18, 0, Math.PI * 2);
+        ctx.arc(rightX, midY, 38 + brightness * 16, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(253, 224, 71, ${0.3 * brightness})`;
         ctx.fill();
     }
     ctx.beginPath();
-    ctx.arc(rightX, midY, 22, 0, Math.PI * 2);
+    ctx.arc(rightX, midY, 21, 0, Math.PI * 2);
     ctx.fillStyle = brightness > 0.1 ? '#facc15' : '#1e293b';
     ctx.fill();
     ctx.strokeStyle = '#eab308';
@@ -698,7 +722,7 @@ function drawOhmCanvas() {
     ctx.fillText('લોડ', rightX, midY + 4);
 
     ctx.beginPath();
-    ctx.arc(midX, botY, 20, 0, Math.PI * 2);
+    ctx.arc(midX, botY, 19, 0, Math.PI * 2);
     ctx.fillStyle = '#064e3b';
     ctx.fill();
     ctx.strokeStyle = '#10b981';
@@ -708,7 +732,7 @@ function drawOhmCanvas() {
     ctx.font = 'bold 11px sans-serif';
     ctx.fillText((ohmPractice && ohmSolve === 'I') ? '??? A' : ohmI + 'A', midX, botY + 4);
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText('એમીટર (Series)', midX, botY + 34);
+    ctx.fillText('એમીટર (Series)', midX, botY + 32);
     ctx.restore();
 }
 
@@ -763,7 +787,7 @@ function drawAcDcCanvas() {
     ctx.strokeStyle = '#0ea5e9';
     ctx.lineWidth = 3;
     for (let x = wLeft; x <= wRight; x += 3) {
-        const y = acMid - Math.sin(((x - wLeft) / (wRight - wLeft)) * Math.PI * 4 - acPhase) * 36;
+        const y = acMid - Math.sin(((x - wLeft) / (wRight - wLeft)) * Math.PI * 4 - acPhase) * 34;
         if (x === wLeft) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
@@ -852,7 +876,7 @@ function drawCircuit5Canvas() {
     const activeFlow = (assemblyStep === 5 && mainSwitchOn && !fuseBlown && !wireBurned);
 
     ctx.fillStyle = '#0f172a';
-    ctx.fillRect(10, 10, w - 20, 42);
+    ctx.fillRect(10, 10, w - 20, 40);
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'left';
     ctx.fillStyle = fuseBlown || wireBurned ? '#f87171' : '#4ade80';
@@ -861,9 +885,9 @@ function drawCircuit5Canvas() {
     else if (wireBurned) msg += `🔥 ફ્યુઝ વગર શોર્ટ સર્કિટથી વાયર બળ્યા!`;
     else if (!mainSwitchOn) msg += `સ્વીચ OFF — 0 A`;
     else msg += `${current.toFixed(1)} A | ${flowTheory === 'electron' ? 'ઇલેક્ટ્રોન (- થી +)' : 'પરંપરાગત (+ થી -)'}`;
-    ctx.fillText(msg, 18, 35);
+    ctx.fillText(msg, 18, 34);
 
-    const lx = 40, rx = w - 40, ty = 110, by = h - 65, midX = (lx + rx) / 2, midY = (ty + by) / 2;
+    const lx = 40, rx = w - 40, ty = 105, by = h - 55, midX = (lx + rx) / 2, midY = (ty + by) / 2;
 
     if (assemblyStep >= 5) {
         ctx.strokeStyle = wireBurned ? '#450a0a' : '#d97706';
@@ -887,33 +911,33 @@ function drawCircuit5Canvas() {
     }
 
     if (assemblyStep >= 1) {
-        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(lx - 26, midY - 36, 52, 72);
+        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(lx - 26, midY - 34, 52, 68);
         ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('૧. સોર્સ', lx, midY - 6); ctx.fillText(c5Volts + 'V', lx, midY + 12);
+        ctx.fillText('૧. સોર્સ', lx, midY - 5); ctx.fillText(c5Volts + 'V', lx, midY + 12);
     }
     if (assemblyStep >= 2) {
         const fx = lx + (rx - lx) * 0.28;
-        ctx.fillStyle = '#7f1d1d'; ctx.fillRect(fx - 34, ty - 15, 68, 30);
+        ctx.fillStyle = '#7f1d1d'; ctx.fillRect(fx - 34, ty - 14, 68, 28);
         ctx.strokeStyle = fuseBlown ? '#ef4444' : '#fde047'; ctx.lineWidth = 3;
         ctx.beginPath();
         if (fuseBlown) { ctx.moveTo(fx - 24, ty); ctx.lineTo(fx - 6, ty - 6); ctx.moveTo(fx + 6, ty + 6); ctx.lineTo(fx + 24, ty); }
         else { ctx.moveTo(fx - 24, ty); ctx.lineTo(fx + 24, ty); }
         ctx.stroke();
         ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 11px sans-serif';
-        ctx.fillText(fuseRating === 0 ? '૨. ફ્યુઝ નથી' : `૨. ફ્યુઝ ${fuseRating}A`, fx, ty - 20);
+        ctx.fillText(fuseRating === 0 ? '૨. ફ્યુઝ નથી' : `૨. ફ્યુઝ ${fuseRating}A`, fx, ty - 19);
     }
     if (assemblyStep >= 3) {
         const sx = lx + (rx - lx) * 0.72;
-        ctx.fillStyle = '#78350f'; ctx.fillRect(sx - 34, ty - 15, 68, 30);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(sx - 34, ty - 14, 68, 28);
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(sx - 18, ty);
-        if (mainSwitchOn) ctx.lineTo(sx + 18, ty); else ctx.lineTo(sx + 14, ty - 13);
+        if (mainSwitchOn) ctx.lineTo(sx + 18, ty); else ctx.lineTo(sx + 14, ty - 12);
         ctx.stroke();
         ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px sans-serif';
-        ctx.fillText(`૩. સ્વીચ`, sx, ty - 20);
+        ctx.fillText(`૩. સ્વીચ`, sx, ty - 19);
     }
     if (assemblyStep >= 4) {
-        ctx.beginPath(); ctx.arc(rx, midY, 24, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(rx, midY, 22, 0, Math.PI * 2);
         ctx.fillStyle = activeFlow ? '#facc15' : '#1e293b'; ctx.fill();
         ctx.strokeStyle = '#eab308'; ctx.lineWidth = 3; ctx.stroke();
         ctx.fillStyle = activeFlow ? '#000' : '#fff'; ctx.font = 'bold 11px sans-serif';
@@ -947,7 +971,7 @@ function drawSpCanvas() {
     ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('૧. શ્રેણી સર્કિટ (Series — એક બલ્બ ઉડે તો બધું બંધ)', 14, 24);
 
-    const sx1 = 32, sx2 = w - 32, sy1 = 54, sy2 = halfH - 28;
+    const sx1 = 32, sx2 = w - 32, sy1 = 52, sy2 = halfH - 24;
     ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 4;
     ctx.strokeRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
 
@@ -967,7 +991,7 @@ function drawSpCanvas() {
     ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('૨. સમાંતર સર્કિટ (Parallel — બલ્બ-૧ ઉડે તો પણ બલ્બ-૨ ચાલુ)', 14, pBase + 24);
 
-    const px1 = 32, px2 = w - 32, py1 = pBase + 54, py2 = h - 26;
+    const px1 = 32, px2 = w - 32, py1 = pBase + 52, py2 = h - 22;
     const br1 = px1 + (px2 - px1) * 0.52;
     ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4;
     ctx.strokeRect(px1, py1, px2 - px1, py2 - py1);
@@ -997,12 +1021,26 @@ function drawBulbNode(ctx, x, y, isOn, tag) {
     ctx.fillText(tag, x, y + 22);
 }
 
-// TAB 5: 3D CAR WIRING
-let carRotY = -0.55, carRotX = 0.35, carZoom = 1.0, isDraggingCar = false, lastX = 0, lastY = 0;
-let hornPressed = false, headlightOn = false, poleType = 'single', earthFault = false, carPhase = 0, audioCtx = null, hornOsc = null;
+// TAB 5: REALISTIC 2D AUTOMOBILE WIRING SCHEMATIC
+let ignSwitchOn = true;
+let hornOn = false;
+let headlightOn = false;
+let poleType = 'single';
+let earthFault = false;
+let car2dPhase = 0;
 
-function zoomCar(d) { carZoom = Math.min(1.4, Math.max(0.75, carZoom + d)); }
-function resetCarView() { carRotY = -0.55; carRotX = 0.35; carZoom = 1.0; }
+function toggleIgnitionSwitch() {
+    ignSwitchOn = !ignSwitchOn;
+    const btn = document.getElementById('btn-ign-sw');
+    btn.textContent = ignSwitchOn ? 'સ્વીચ: ON' : 'સ્વીચ: OFF';
+    btn.className = ignSwitchOn ? 'btn btn-success' : 'btn btn-danger';
+}
+function toggleHorn() {
+    hornOn = !hornOn;
+    const btn = document.getElementById('btn-horn-toggle');
+    btn.textContent = hornOn ? '📯 હોર્ન: ON' : '📯 હોર્ન: OFF';
+    btn.className = hornOn ? 'btn btn-success' : 'btn btn-warning';
+}
 function toggleHeadlight() {
     headlightOn = !headlightOn;
     const btn = document.getElementById('btn-headlight');
@@ -1017,115 +1055,198 @@ function setPoleType(t) {
 function toggleEarthFault() {
     earthFault = !earthFault;
     const btn = document.getElementById('btn-earth-fault');
-    btn.textContent = earthFault ? '✅ અર્થ જોડો' : '⚠️ અર્થ વાયર કાપો';
+    btn.textContent = earthFault ? '✅ અર્થ રિપેર કરો' : '⚠️ અર્થ ફોલ્ટ (કાટ/કટ)';
     btn.className = earthFault ? 'btn btn-success' : 'btn btn-danger';
 }
-function pressHorn(state) {
-    hornPressed = state;
-    try {
-        if (state && !earthFault) {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            if (!hornOsc) {
-                hornOsc = audioCtx.createOscillator();
-                const g = audioCtx.createGain();
-                hornOsc.type = 'sawtooth'; hornOsc.frequency.value = 420; g.gain.value = 0.08;
-                hornOsc.connect(g); g.connect(audioCtx.destination); hornOsc.start();
-            }
-        } else if (hornOsc) {
-            hornOsc.stop(); hornOsc.disconnect(); hornOsc = null;
-        }
-    } catch (e) {}
-}
 
-const carEl = document.getElementById('canvas-car3d');
-carEl.addEventListener('mousedown', e => { isDraggingCar = true; lastX = e.clientX; lastY = e.clientY; });
-window.addEventListener('mouseup', () => isDraggingCar = false);
-window.addEventListener('mousemove', e => {
-    if (!isDraggingCar) return;
-    carRotY += (e.clientX - lastX) * 0.01;
-    carRotX = Math.max(0.1, Math.min(1.05, carRotX + (e.clientY - lastY) * 0.01));
-    lastX = e.clientX; lastY = e.clientY;
-});
-carEl.addEventListener('touchstart', e => {
-    if (e.touches.length === 1) { isDraggingCar = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; }
-}, { passive: true });
-carEl.addEventListener('touchmove', e => {
-    if (!isDraggingCar || e.touches.length !== 1) return;
-    carRotY += (e.touches[0].clientX - lastX) * 0.01;
-    carRotX = Math.max(0.1, Math.min(1.05, carRotX + (e.touches[0].clientY - lastY) * 0.01));
-    lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
-}, { passive: true });
-carEl.addEventListener('touchend', () => isDraggingCar = false);
-
-function project3D(x, y, z, cx, cy, scale) {
-    const x1 = x * Math.cos(carRotY) - z * Math.sin(carRotY);
-    const z1 = x * Math.sin(carRotY) + z * Math.cos(carRotY);
-    const y2 = y * Math.cos(carRotX) - z1 * Math.sin(carRotX);
-    return { x: cx + x1 * scale, y: cy + y2 * scale };
-}
-function drawLine3D(ctx, pts, color, width, cx, cy, scale, dashed = false) {
-    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width;
-    if (dashed) ctx.setLineDash([6, 6]);
-    ctx.beginPath();
-    pts.forEach((p, idx) => {
-        const pr = project3D(p[0], p[1], p[2], cx, cy, scale);
-        if (idx === 0) ctx.moveTo(pr.x, pr.y); else ctx.lineTo(pr.x, pr.y);
-    });
-    ctx.stroke(); ctx.restore();
-}
-
-function drawCar3DCanvas() {
-    const g = getCanvasCtx('canvas-car3d');
+function drawCar2DCanvas() {
+    const g = getCanvasCtx('canvas-car2d');
     if (!g) return;
     const { ctx, w, h } = g;
     ctx.save();
     ctx.clearRect(0, 0, w, h);
 
-    carPhase = (carPhase + 0.025) % 1;
-    const cx = w / 2, cy = h / 2 + 16, scale = Math.min(w, h) / 340 * carZoom;
+    car2dPhase = (car2dPhase + 0.02) % 1;
 
-    drawLine3D(ctx, [[-120, 20, -45], [120, 20, -45], [120, 20, 45], [-120, 20, 45], [-120, 20, -45]], earthFault ? '#7f1d1d' : '#64748b', 5, cx, cy, scale);
-    drawLine3D(ctx, [[-70, 20, -40], [-35, -45, -38], [45, -45, -38], [80, 20, -40]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
-    drawLine3D(ctx, [[-70, 20, 40], [-35, -45, 38], [45, -45, 38], [80, 20, 40]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
+    // Chassis / Body bar at bottom for single pole mode
+    const chassisY = h - 54;
+    ctx.fillStyle = earthFault ? '#450a0a' : '#1e293b';
+    ctx.strokeStyle = earthFault ? '#ef4444' : '#64748b';
+    ctx.lineWidth = 2;
+    ctx.fillRect(24, chassisY, w - 48, 32);
+    ctx.strokeRect(24, chassisY, w - 48, 32);
 
-    const bat = [65, 0, -28], fuse = [85, -5, 0], horn = [118, 10, -20], lamp = [118, 5, 30], steer = [20, -25, -20], earth = [75, 20, -45];
+    ctx.fillStyle = earthFault ? '#fca5a5' : '#94a3b8';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(
+        poleType === 'single'
+            ? (earthFault ? '❌ ચેસીસ અર્થ ફોલ્ટ! (રિટર્ન માર્ગ બંધ)' : '🔩 વાહનની ધાતુની ચેસીસ / બોડી (રિટર્ન પથ -)')
+            : 'ડબલ પોલ મોડ: અલગ નેગેટિવ (-) વાયર દ્વારા રિટર્ન',
+        w / 2,
+        chassisY + 20
+    );
 
-    drawLine3D(ctx, [bat, fuse, horn], '#ef4444', 3, cx, cy, scale);
-    drawLine3D(ctx, [fuse, lamp], '#ef4444', 3, cx, cy, scale);
-    drawLine3D(ctx, [horn, steer], '#f97316', 2.5, cx, cy, scale);
+    // Components coordinates
+    const batX = 56, batY = 115;
+    const fuseX = Math.min(w * 0.34, batX + 125), fuseY = 75;
+    const swX = Math.min(w * 0.58, fuseX + 125), swY = 75;
+    const lampX = w - 64, lampY = 85;
+    const hornX = w - 64, hornY = 205;
 
+    // Positive (+) wire from Battery -> Fuse -> Switch
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(batX + 28, batY - 22);
+    ctx.lineTo(batX + 28, fuseY);
+    ctx.lineTo(fuseX - 28, fuseY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(fuseX + 28, fuseY);
+    ctx.lineTo(swX - 24, swY);
+    ctx.stroke();
+
+    // Switch to Headlight & Horn
+    const liveAfterSw = ignSwitchOn;
+    ctx.strokeStyle = liveAfterSw ? '#f87171' : '#475569';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(swX + 24, swY);
+    ctx.lineTo(lampX - 24, lampY);
+    ctx.moveTo(swX + 24, swY);
+    ctx.lineTo(swX + 24, hornY);
+    ctx.lineTo(hornX - 24, hornY);
+    ctx.stroke();
+
+    // Return / Earth lines
+    const earthOk = (poleType === 'double') || !earthFault;
     if (poleType === 'single') {
-        drawLine3D(ctx, [bat, earth], earthFault ? '#ef4444' : '#10b981', 3.5, cx, cy, scale, earthFault);
+        // Battery (-) to Chassis
+        ctx.strokeStyle = earthFault ? '#ef4444' : '#10b981';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(batX + 28, batY + 22);
+        ctx.lineTo(batX + 28, chassisY);
+        ctx.stroke();
+
+        // Lamp & Horn to Chassis
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(lampX, lampY + 22);
+        ctx.lineTo(lampX, chassisY);
+        ctx.moveTo(hornX, hornY + 22);
+        ctx.lineTo(hornX, chassisY);
+        ctx.stroke();
     } else {
-        drawLine3D(ctx, [lamp, [80, 15, 30], bat], '#3b82f6', 3, cx, cy, scale);
+        // Separate negative wire back to battery (-)
+        ctx.strokeStyle = '#3b82f6';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(lampX, lampY + 22);
+        ctx.lineTo(lampX - 28, chassisY - 12);
+        ctx.lineTo(batX + 28, chassisY - 12);
+        ctx.lineTo(batX + 28, batY + 22);
+        ctx.stroke();
     }
 
-    const lampActive = headlightOn && (!earthFault || poleType === 'double');
-    if (lampActive) {
-        const pL = project3D(lamp[0], lamp[1], lamp[2], cx, cy, scale);
-        const pB = project3D(lamp[0] + 75, lamp[1] + 8, lamp[2], cx, cy, scale);
-        const grad = ctx.createLinearGradient(pL.x, pL.y, pB.x, pB.y);
-        grad.addColorStop(0, 'rgba(254,240,138,0.8)'); grad.addColorStop(1, 'rgba(254,240,138,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.moveTo(pL.x, pL.y - 5); ctx.lineTo(pB.x, pB.y - 24); ctx.lineTo(pB.x, pB.y + 24); ctx.lineTo(pL.x, pL.y + 5); ctx.fill();
+    // Draw Battery
+    ctx.fillStyle = '#1e3a8a';
+    ctx.strokeStyle = '#60a5fa';
+    ctx.lineWidth = 2;
+    ctx.fillRect(batX - 28, batY - 34, 56, 68);
+    ctx.strokeRect(batX - 28, batY - 34, 56, 68);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('12V', batX, batY - 4);
+    ctx.fillText('બેટરી', batX, batY + 12);
+    ctx.fillStyle = '#fca5a5';
+    ctx.fillText('+', batX + 16, batY - 22);
+    ctx.fillStyle = '#93c5fd';
+    ctx.fillText('-', batX + 16, batY + 30);
+
+    // Draw Fuse
+    ctx.fillStyle = '#7f1d1d';
+    ctx.strokeStyle = '#f87171';
+    ctx.fillRect(fuseX - 28, fuseY - 16, 56, 32);
+    ctx.strokeRect(fuseX - 28, fuseY - 16, 56, 32);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillText('ફ્યુઝ', fuseX, fuseY + 4);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10px sans-serif';
+    ctx.fillText('Fuse Box', fuseX, fuseY - 22);
+
+    // Draw Switch
+    ctx.fillStyle = '#78350f';
+    ctx.strokeStyle = '#fbbf24';
+    ctx.fillRect(swX - 24, swY - 16, 48, 32);
+    ctx.strokeRect(swX - 24, swY - 16, 48, 32);
+    ctx.fillStyle = ignSwitchOn ? '#4ade80' : '#f87171';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(ignSwitchOn ? 'ON' : 'OFF', swX, swY + 4);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10px sans-serif';
+    ctx.fillText('સ્વીચ', swX, swY - 22);
+
+    // Headlight state
+    const lampWorking = liveAfterSw && headlightOn && earthOk;
+    if (lampWorking) {
+        ctx.beginPath();
+        ctx.arc(lampX, lampY, 34, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
+        ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(lampX, lampY, 20, 0, Math.PI * 2);
+    ctx.fillStyle = lampWorking ? '#facc15' : '#1e293b';
+    ctx.fill();
+    ctx.strokeStyle = '#eab308';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = lampWorking ? '#000' : '#fff';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('લાઈટ', lampX, lampY + 3);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText('હેડલાઈટ', lampX, lampY - 26);
+
+    // Horn state
+    const hornWorking = liveAfterSw && hornOn && earthOk;
+    if (hornWorking) {
+        ctx.beginPath();
+        ctx.arc(hornX, hornY, 26 + Math.sin(car2dPhase * 25) * 5, 0, Math.PI * 2);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+    }
+    ctx.fillStyle = hornWorking ? '#f59e0b' : '#1e293b';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 2;
+    ctx.fillRect(hornX - 24, hornY - 18, 48, 36);
+    ctx.strokeRect(hornX - 24, hornY - 18, 48, 36);
+    ctx.fillStyle = hornWorking ? '#000' : '#fff';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('હોર્ન', hornX, hornY + 4);
+
+    // Status bar top
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(10, 10, w - 20, 32);
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'left';
+    if (!ignSwitchOn) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('સ્થિતિ: મુખ્ય સ્વીચ OFF હોવાથી લોડમાં સપ્લાય નથી.', 16, 30);
+    } else if (!earthOk) {
+        ctx.fillStyle = '#f87171';
+        ctx.fillText('સ્થિતિ: ચેસીસ અર્થિંગ ફોલ્ટ! સ્વીચ ON હોવા છતાં રિટર્ન પથ બંધ છે.', 16, 30);
+    } else {
+        ctx.fillStyle = '#4ade80';
+        ctx.fillText(`સ્થિતિ: સર્કિટ તૈયાર | હેડલાઈટ: ${headlightOn ? 'ચાલુ' : 'બંધ'} | હોર્ન: ${hornOn ? 'વાગી રહ્યું છે' : 'બંધ'}`, 16, 30);
     }
 
-    drawNode3D(ctx, bat, '#1d4ed8', '12V બેટરી', cx, cy, scale);
-    drawNode3D(ctx, fuse, '#dc2626', 'ફ્યુઝ', cx, cy, scale);
-    drawNode3D(ctx, horn, (hornPressed && (!earthFault || poleType === 'double')) ? '#f59e0b' : '#475569', 'હોર્ન', cx, cy, scale);
-    drawNode3D(ctx, lamp, lampActive ? '#facc15' : '#475569', 'હેડલાઈટ', cx, cy, scale);
-    drawNode3D(ctx, steer, '#334155', 'સ્વીચ', cx, cy, scale);
-    if (poleType === 'single') drawNode3D(ctx, earth, earthFault ? '#ef4444' : '#10b981', earthFault ? '❌ અર્થ કટ' : 'ચેસીસ અર્થ', cx, cy, scale);
     ctx.restore();
-}
-
-function drawNode3D(ctx, pos, color, label, cx, cy, scale) {
-    const p = project3D(pos[0], pos[1], pos[2], cx, cy, scale);
-    ctx.beginPath(); ctx.arc(p.x, p.y, 7.5 * scale, 0, Math.PI * 2);
-    ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-    ctx.fillText(label, p.x, p.y - 14 * scale);
 }
 
 // TAB 6: MCQ QUIZ
@@ -1200,7 +1321,7 @@ function mainLoop() {
         else if (currentTab === 1) drawAcDcCanvas();
         else if (currentTab === 2) drawCircuit5Canvas();
         else if (currentTab === 3) drawSpCanvas();
-        else if (currentTab === 4) drawCar3DCanvas();
+        else if (currentTab === 4) drawCar2DCanvas();
     } catch (e) {}
     requestAnimationFrame(mainLoop);
 }
