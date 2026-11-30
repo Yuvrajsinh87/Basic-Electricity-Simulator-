@@ -31,10 +31,10 @@
         header {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border-bottom: 2px solid var(--primary);
-            padding: 16px 20px;
+            padding: 14px 16px;
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -42,24 +42,23 @@
         .logo-box {
             background: var(--accent);
             color: #000;
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 26px;
+            font-size: 24px;
             font-weight: bold;
             flex-shrink: 0;
-            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
         }
         .header-info h1 {
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: #fff;
         }
         .header-info p {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--accent);
             margin-top: 2px;
         }
@@ -67,7 +66,7 @@
             display: flex;
             overflow-x: auto;
             gap: 8px;
-            padding: 12px 16px;
+            padding: 10px 14px;
             background: #0f172a;
             border-bottom: 1px solid var(--card-border);
             scrollbar-width: none;
@@ -77,24 +76,22 @@
             background: var(--card-bg);
             color: var(--text-muted);
             border: 1px solid var(--card-border);
-            padding: 10px 16px;
+            padding: 9px 14px;
             border-radius: 25px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 600;
             white-space: nowrap;
             cursor: pointer;
-            transition: all 0.2s;
         }
         .tab-btn.active {
             background: var(--primary);
             color: #fff;
             border-color: #60a5fa;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
         }
         .container {
             max-width: 1100px;
-            margin: 16px auto;
-            padding: 0 14px;
+            margin: 14px auto;
+            padding: 0 12px;
         }
         .tab-panel { display: none; }
         .tab-panel.active { display: block; }
@@ -102,12 +99,11 @@
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 16px;
-            padding: 16px;
+            padding: 14px;
             margin-bottom: 16px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
         }
         .card-title {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: #fff;
             margin-bottom: 12px;
@@ -144,7 +140,7 @@
         .control-item label {
             display: flex;
             justify-content: space-between;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             margin-bottom: 8px;
             color: #e2e8f0;
@@ -159,20 +155,18 @@
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 10px;
+            margin-top: 8px;
         }
         .btn {
-            padding: 9px 14px;
+            padding: 8px 13px;
             border-radius: 10px;
             border: 1px solid #475569;
             background: #1e293b;
             color: #fff;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.2s;
         }
-        .btn:hover { background: #334155; }
         .btn.active, .btn-primary { background: var(--primary); border-color: #60a5fa; }
         .btn-success { background: var(--success); border-color: #34d399; color: #022c22; }
         .btn-danger { background: var(--danger); border-color: #f87171; }
@@ -182,40 +176,38 @@
             background: #0f172a;
             border: 1px solid #334155;
             border-radius: 12px;
-            padding: 14px;
+            padding: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
         }
         .ohm-formula-text {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 800;
             color: #4ade80;
             font-family: monospace;
         }
         .ohm-triangle {
-            width: 90px;
-            height: 78px;
+            width: 84px;
+            height: 74px;
             flex-shrink: 0;
         }
         .quiz-option {
             display: block;
             width: 100%;
             text-align: left;
-            padding: 12px 16px;
+            padding: 12px 14px;
             margin-bottom: 10px;
             background: #0f172a;
             border: 2px solid #334155;
             border-radius: 12px;
             color: #f8fafc;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             cursor: pointer;
-            transition: 0.2s;
         }
-        .quiz-option:hover:not(:disabled) { border-color: var(--primary); background: #1e293b; }
         .quiz-option.correct { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; }
         .quiz-option.wrong { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; }
         .explanation-box {
@@ -224,16 +216,16 @@
             background: rgba(59, 130, 246, 0.15);
             border-left: 4px solid var(--primary);
             margin-top: 10px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             display: none;
         }
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 18px;
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             border-top: 1px solid var(--card-border);
-            margin-top: 30px;
+            margin-top: 24px;
         }
     </style>
 </head>
@@ -248,12 +240,12 @@
 </header>
 
 <nav class="tabs-nav">
-    <button class="tab-btn active" onclick="switchTab(0)">૧. ઓહમનો નિયમ (Ohm's Law)</button>
+    <button class="tab-btn active" onclick="switchTab(0)">૧. ઓહમનો નિયમ</button>
     <button class="tab-btn" onclick="switchTab(1)">૨. AC અને DC કરન્ટ</button>
     <button class="tab-btn" onclick="switchTab(2)">૩. સર્કિટના ૫ ભાગો & ફ્યુઝ</button>
-    <button class="tab-btn" onclick="switchTab(3)">૪. શ્રેણી અને સમાંતર સર્કિટ</button>
-    <button class="tab-btn" onclick="switchTab(4)">૫. ઓટોમોબાઈલ વાયરિંગ (3D)</button>
-    <button class="tab-btn" onclick="switchTab(5)">૬. પ્રેક્ટિસ ટેસ્ટ લેબ (MCQ)</button>
+    <button class="tab-btn" onclick="switchTab(3)">૪. શ્રેણી અને સમાંતર</button>
+    <button class="tab-btn" onclick="switchTab(4)">૫. ઓટોમોબાઈલ (3D)</button>
+    <button class="tab-btn" onclick="switchTab(5)">૬. પ્રેક્ટિસ ટેસ્ટ (MCQ)</button>
 </nav>
 
 <div class="container">
@@ -273,7 +265,7 @@
             <div class="ohm-banner">
                 <div>
                     <div class="ohm-formula-text" id="ohm-eq-display">I = V ÷ R = 12 ÷ 6 = 2.00 A</div>
-                    <div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;" id="ohm-hint-text">કરન્ટ શોધવા વોલ્ટેજને અવરોધ વડે ભાગો. (અચળ તાપમાને I ∝ V)</div>
+                    <div style="font-size: 0.82rem; color: #94a3b8; margin-top: 4px;" id="ohm-hint-text">કરન્ટ શોધવા વોલ્ટેજને અવરોધ વડે ભાગો.</div>
                     <div class="btn-group">
                         <button class="btn btn-warning" onclick="setBatteryPreset(12)">૧૨V કાર બેટરી</button>
                         <button class="btn btn-warning" onclick="setBatteryPreset(24)">૨૪V ટ્રક બેટરી</button>
@@ -294,13 +286,13 @@
             <div id="practice-box" style="display:none; background:#0f172a; padding:12px; border-radius:12px; border:1px dashed #f59e0b; margin-bottom:12px;">
                 <span style="color:#fbbf24; font-weight:bold;">જાતે ગણતરી કરો: </span>
                 <span id="practice-q-label">જો V = 12V અને R = 6Ω હોય, તો I = ?</span>
-                <input type="number" step="0.01" id="practice-input" placeholder="જવાબ લખો" style="padding:6px 10px; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#fff; width:110px; margin:0 8px;">
+                <input type="number" step="0.01" id="practice-input" placeholder="જવાબ" style="padding:6px 10px; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#fff; width:95px; margin:6px 6px 0 0;">
                 <button class="btn btn-success" onclick="checkPracticeAnswer()">ચકાસો</button>
-                <span id="practice-feedback" style="margin-left:10px; font-weight:bold;"></span>
+                <div id="practice-feedback" style="margin-top:6px; font-weight:bold;"></div>
             </div>
 
             <div class="canvas-box">
-                <canvas id="canvas-ohm" height="330"></canvas>
+                <canvas id="canvas-ohm" height="320"></canvas>
             </div>
 
             <div class="controls-grid">
@@ -331,12 +323,12 @@
                     <button class="btn btn-warning" id="ac-pause-btn" onclick="toggleAcPause()">રોકો (Pause)</button>
                 </div>
             </div>
-            <p style="font-size:0.88rem; color:#cbd5e1; margin-bottom:12px;">
+            <p style="font-size:0.86rem; color:#cbd5e1; margin-bottom:12px;">
                 <strong>AC કરન્ટ (50 Hz):</strong> સમય સાથે સતત દિશા બદલે છે (+ અને - અર્ધચક્ર), તેથી ઇલેક્ટ્રોન્સ આગળ-પાછળ ધ્રુજે છે.<br>
                 <strong>DC કરન્ટ (0 Hz):</strong> હંમેશા એક જ દિશામાં વહે છે (બેટરી સપ્લાય), તેથી તેનો ગ્રાફ સીધી રેખા આવે છે.
             </p>
             <div class="canvas-box">
-                <canvas id="canvas-acdc" height="390"></canvas>
+                <canvas id="canvas-acdc" height="400"></canvas>
             </div>
         </div>
     </section>
@@ -370,15 +362,15 @@
                     <div class="btn-group">
                         <button class="btn active" id="fuse-5a" onclick="setFuseRating(5)">5A ફ્યુઝ</button>
                         <button class="btn" id="fuse-10a" onclick="setFuseRating(10)">10A ફ્યુઝ</button>
-                        <button class="btn" id="fuse-none" onclick="setFuseRating(0)">ફ્યુઝ વગર (Direct)</button>
+                        <button class="btn" id="fuse-none" onclick="setFuseRating(0)">ફ્યુઝ વગર</button>
                     </div>
                 </div>
                 <div class="control-item">
-                    <label><span>વોલ્ટેજ વધારો & શોર્ટ સર્કિટ ટેસ્ટ</span><span id="c5-volt-lbl" style="color:#38bdf8;">12 V</span></label>
+                    <label><span>વોલ્ટેજ વધારો & શોર્ટ સર્કિટ</span><span id="c5-volt-lbl" style="color:#38bdf8;">12 V</span></label>
                     <input type="range" id="c5-volt-slider" min="12" max="48" step="6" value="12" oninput="updateC5Volt()">
                     <div class="btn-group">
-                        <button class="btn btn-danger" id="btn-short-circuit" onclick="triggerShortCircuit()">⚡ શોર્ટ સર્કિટ કરો</button>
-                        <button class="btn btn-warning" onclick="repairCircuit5()">🔧 ફ્યુઝ/વાયર રિપેર કરો</button>
+                        <button class="btn btn-danger" onclick="triggerShortCircuit()">⚡ શોર્ટ સર્કિટ</button>
+                        <button class="btn btn-warning" onclick="repairCircuit5()">🔧 રિપેર કરો</button>
                     </div>
                 </div>
             </div>
@@ -389,17 +381,15 @@
     <section id="tab-3" class="tab-panel">
         <div class="card">
             <div class="card-title">
-                <span>૪. શ્રેણી (Series) અને સમાંતર (Parallel) સર્કિટની સરખામણી</span>
-                <div class="btn-group" style="margin-top:0;">
-                    <button class="btn btn-danger" id="btn-sp-fault" onclick="toggleSpFault()">બલ્બ-૧ તોડો (Open Fault ટેસ્ટ)</button>
-                </div>
+                <span>૪. શ્રેણી (Series) અને સમાંતર (Parallel) સર્કિટ</span>
+                <button class="btn btn-danger" id="btn-sp-fault" onclick="toggleSpFault()">બલ્બ-૧ તોડો (Open Fault ટેસ્ટ)</button>
             </div>
-            <p style="font-size:0.88rem; color:#cbd5e1; margin-bottom:12px;">
-                <strong>શ્રેણી (Series):</strong> દરેક લોડમાં સમાન કરન્ટ વહે છે, વોલ્ટેજ વહેંચાય છે. એક બલ્બ ઉડે તો આખી સર્કિટ બંધ થાય.<br>
-                <strong>સમાંતર (Parallel):</strong> દરેક લોડને સમાન વોલ્ટેજ (12V) મળે છે. એક બલ્બ ઉડે તો પણ બીજો બલ્બ ચાલુ રહે છે.
+            <p style="font-size:0.86rem; color:#cbd5e1; margin-bottom:12px;">
+                <strong>શ્રેણી (Series):</strong> એક બલ્બ ઉડે તો આખી સર્કિટ બંધ થાય.<br>
+                <strong>સમાંતર (Parallel):</strong> એક બલ્બ ઉડે તો પણ બીજો બલ્બ પૂર્ણ પ્રકાશ (12V) સાથે ચાલુ રહે.
             </p>
             <div class="canvas-box">
-                <canvas id="canvas-sp" height="390"></canvas>
+                <canvas id="canvas-sp" height="520"></canvas>
             </div>
         </div>
     </section>
@@ -408,68 +398,68 @@
     <section id="tab-4" class="tab-panel">
         <div class="card">
             <div class="card-title">
-                <span>૫. ઓટોમોબાઈલ વાયરિંગ અને ચેસીસ અર્થિંગ (3D વર્ચ્યુઅલ મોડલ)</span>
+                <span>૫. ઓટોમોબાઈલ વાયરિંગ અને ચેસીસ અર્થિંગ (3D)</span>
                 <div class="btn-group" style="margin-top:0;">
                     <button class="btn" onclick="zoomCar(-0.15)">ઝૂમ -</button>
                     <button class="btn" onclick="zoomCar(0.15)">ઝૂમ +</button>
-                    <button class="btn" onclick="resetCarView()">રીસેટ વ્યુ</button>
+                    <button class="btn" onclick="resetCarView()">રીસેટ</button>
                 </div>
             </div>
 
             <div class="canvas-box">
-                <canvas id="canvas-car3d" height="460"></canvas>
+                <canvas id="canvas-car3d" height="440"></canvas>
             </div>
 
             <div class="controls-grid">
                 <div class="control-item">
                     <label><span>વાહનના ઉપકરણો ચલાવો</span></label>
                     <div class="btn-group">
-                        <button class="btn btn-warning" onmousedown="pressHorn(true)" onmouseup="pressHorn(false)" ontouchstart="pressHorn(true)" ontouchend="pressHorn(false)">📯 હોર્ન દબાવો (Hold)</button>
+                        <button class="btn btn-warning" onmousedown="pressHorn(true)" onmouseup="pressHorn(false)" ontouchstart="pressHorn(true)" ontouchend="pressHorn(false)">📯 હોર્ન દબાવો</button>
                         <button class="btn" id="btn-headlight" onclick="toggleHeadlight()">💡 હેડલાઈટ: OFF</button>
                     </div>
                 </div>
                 <div class="control-item">
-                    <label><span>વાયરિંગ પ્રકાર (PDF મુજબ)</span></label>
+                    <label><span>વાયરિંગ પ્રકાર</span></label>
                     <div class="btn-group">
-                        <button class="btn active" id="btn-pole-single" onclick="setPoleType('single')">સિંગલ પોલ (ચેસીસ અર્થ)</button>
+                        <button class="btn active" id="btn-pole-single" onclick="setPoleType('single')">સિંગલ પોલ (ચેસીસ)</button>
                         <button class="btn" id="btn-pole-double" onclick="setPoleType('double')">ડબલ પોલ (૨ વાયર)</button>
                     </div>
                 </div>
                 <div class="control-item">
-                    <label><span>ચેસીસ અર્થિંગ ફોલ્ટ ડેમો</span></label>
+                    <label><span>ચેસીસ અર્થિંગ ફોલ્ટ</span></label>
                     <div class="btn-group">
-                        <button class="btn btn-danger" id="btn-earth-fault" onclick="toggleEarthFault()">⚠️ અર્થ વાયર કાપો / કાટ</button>
+                        <button class="btn btn-danger" id="btn-earth-fault" onclick="toggleEarthFault()">⚠️ અર્થ વાયર કાપો</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TAB 6: PRACTICE TEST LAB (MCQ) -->
+    <!-- TAB 6: MCQ PRACTICE TEST LAB -->
     <section id="tab-5" class="tab-panel">
         <div class="card">
             <div class="card-title">
-                <span>૬. પ્રેક્ટિસ ટેસ્ટ લેબ — ITI મિકેનિક ડીઝલ MCQ ક્વિઝ</span>
-                <button class="btn btn-primary" onclick="startNewQuiz()">🔄 નવી રેન્ડમ ટેસ્ટ શરૂ કરો</button>
+                <span>૬. પ્રેક્ટિસ ટેસ્ટ લેબ — ITI મિકેનિક ડીઝલ MCQ</span>
+                <button class="btn btn-primary" onclick="startNewQuiz()">🔄 નવી રેન્ડમ ટેસ્ટ</button>
             </div>
 
             <div id="quiz-container">
-                <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:bold; color:#38bdf8;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:bold; color:#38bdf8;">
                     <span id="quiz-progress">પ્રશ્ન 1 / 10</span>
                     <span id="quiz-score-live">સ્કોર: 0</span>
                 </div>
-                <h3 id="quiz-question" style="font-size:1.15rem; margin-bottom:16px; color:#fff;">પ્રશ્ન લોડ થઈ રહ્યો છે...</h3>
+                <h3 id="quiz-question" style="font-size:1.08rem; margin-bottom:14px; color:#fff;"></h3>
                 <div id="quiz-options"></div>
                 <div id="quiz-explanation" class="explanation-box"></div>
-                <div style="margin-top:16px; text-align:right;">
+                <div style="margin-top:14px; text-align:right;">
                     <button class="btn btn-success" id="quiz-next-btn" style="display:none;" onclick="nextQuizQuestion()">આગળનો પ્રશ્ન ➔</button>
                 </div>
             </div>
 
-            <div id="quiz-result" style="display:none; text-align:center; padding:20px;">
-                <h2 style="font-size:1.6rem; color:#4ade80; margin-bottom:10px;">🎉 ટેસ્ટ પૂર્ણ થઈ!</h2>
-                <p id="final-score-text" style="font-size:1.25rem; font-weight:bold; margin-bottom:8px;"></p>
-                <p id="final-grade-text" style="color:#fbbf24; margin-bottom:20px;"></p>
+            <div id="quiz-result" style="display:none; text-align:center; padding:18px;">
+                <h2 style="font-size:1.5rem; color:#4ade80; margin-bottom:8px;">🎉 ટેસ્ટ પૂર્ણ થઈ!</h2>
+                <p id="final-score-text" style="font-size:1.2rem; font-weight:bold; margin-bottom:6px;"></p>
+                <p id="final-grade-text" style="color:#fbbf24; margin-bottom:18px;"></p>
                 <button class="btn btn-primary" onclick="startNewQuiz()">ફરીથી નવી ટેસ્ટ આપો</button>
             </div>
         </div>
@@ -484,41 +474,45 @@
 
 <script>
 let currentTab = 0;
+const canvasDims = {};
 
 function switchTab(idx) {
     currentTab = idx;
     document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
     document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
-    resizeAllCanvases();
+    measureCanvas(document.querySelectorAll('canvas')[idx]);
 }
 
-function setupCanvas(canvas) {
-    if (!canvas) return null;
+function measureCanvas(canvas) {
+    if (!canvas || !canvas.parentElement) return null;
     const rect = canvas.parentElement.getBoundingClientRect();
-    const w = Math.max(rect.width || window.innerWidth - 32, 300);
+    const w = Math.max(Math.floor(rect.width || window.innerWidth - 28), 300);
     const h = parseInt(canvas.getAttribute('height')) || 340;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-    }
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx, w, h };
+
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvasDims[canvas.id] = { w, h, dpr };
+    return canvasDims[canvas.id];
 }
 
-function resizeAllCanvases() {
-    ['canvas-ohm', 'canvas-acdc', 'canvas-circuit5', 'canvas-sp', 'canvas-car3d'].forEach(id => {
-        setupCanvas(document.getElementById(id));
-    });
+function getCanvasCtx(id) {
+    const canvas = document.getElementById(id);
+    if (!canvas) return null;
+    if (!canvasDims[id]) measureCanvas(canvas);
+    const d = canvasDims[id];
+    if (!d) return null;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(d.dpr, 0, 0, d.dpr, 0, 0);
+    return { ctx, w: d.w, h: d.h };
 }
-window.addEventListener('resize', resizeAllCanvases);
+
+window.addEventListener('resize', () => {
+    document.querySelectorAll('canvas').forEach(measureCanvas);
+});
 
 // TAB 1: OHM'S LAW
-let ohmSolve = 'I';
-let ohmV = 12, ohmR = 6, ohmI = 2;
-let ohmPractice = false;
-let ohmPhase = 0;
+let ohmSolve = 'I', ohmV = 12, ohmR = 6, ohmI = 2, ohmPractice = false, ohmPhase = 0;
 
 function setOhmSolve(mode) {
     ohmSolve = mode;
@@ -552,7 +546,7 @@ function recalcOhm() {
         ohmI = +(ohmV / ohmR).toFixed(2);
         document.getElementById('slider-I').value = Math.min(15, Math.max(0.5, ohmI));
         eqStr = `I = V ÷ R = ${ohmV} ÷ ${ohmR} = ${ohmPractice ? '???' : ohmI + ' A'}`;
-        hintStr = 'કરન્ટ શોધવા વોલ્ટેજને અવરોધ વડે ભાગો. (અવરોધ વધતાં કરન્ટ ઘટે છે)';
+        hintStr = 'કરન્ટ શોધવા વોલ્ટેજને અવરોધ વડે ભાગો.';
     } else if (ohmSolve === 'V') {
         ohmV = +(ohmI * ohmR).toFixed(1);
         document.getElementById('slider-V').value = Math.min(36, Math.max(2, ohmV));
@@ -572,10 +566,10 @@ function recalcOhm() {
     document.getElementById('ohm-hint-text').textContent = hintStr;
 
     if (ohmPractice) {
-        let qText = ohmSolve === 'I' ? `જો V = ${ohmV}V અને R = ${ohmR}Ω હોય, તો I (એમ્પિયર) = ?`
-                  : ohmSolve === 'V' ? `જો I = ${ohmI}A અને R = ${ohmR}Ω હોય, તો V (વોલ્ટ) = ?`
-                  : `જો V = ${ohmV}V અને I = ${ohmI}A હોય, તો R (ઓહમ) = ?`;
-        document.getElementById('practice-q-label').textContent = qText;
+        document.getElementById('practice-q-label').textContent =
+            ohmSolve === 'I' ? `જો V = ${ohmV}V અને R = ${ohmR}Ω હોય, તો I (A) = ?`
+          : ohmSolve === 'V' ? `જો I = ${ohmI}A અને R = ${ohmR}Ω હોય, તો V (V) = ?`
+          : `જો V = ${ohmV}V અને I = ${ohmI}A હોય, તો R (Ω) = ?`;
     }
 }
 
@@ -609,98 +603,77 @@ function checkPracticeAnswer() {
 }
 
 function drawOhmCanvas() {
-    const setup = setupCanvas(document.getElementById('canvas-ohm'));
-    if (!setup) return;
-    const { ctx, w, h } = setup;
+    const g = getCanvasCtx('canvas-ohm');
+    if (!g) return;
+    const { ctx, w, h } = g;
     ctx.clearRect(0, 0, w, h);
 
-    const padX = Math.max(40, w * 0.12);
-    const leftX = padX, rightX = w - padX;
-    const topY = 65, botY = h - 55;
+    const padX = Math.max(42, w * 0.13);
+    const leftX = padX, rightX = w - padX, topY = 62, botY = h - 54;
 
     ctx.strokeStyle = '#b45309';
-    ctx.lineWidth = 10;
-    ctx.lineJoin = 'round';
+    ctx.lineWidth = 9;
     ctx.strokeRect(leftX, topY, rightX - leftX, botY - topY);
-
     ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 3.5;
     ctx.strokeRect(leftX, topY, rightX - leftX, botY - topY);
 
-    const speed = Math.min(ohmI * 0.004, 0.035);
-    ohmPhase = (ohmPhase + speed) % 1;
-    const count = 18;
-    for (let i = 0; i < count; i++) {
-        let t = (ohmPhase + i / count) % 1;
-        let pt = getRectPoint(leftX, topY, rightX, botY, t);
+    ohmPhase = (ohmPhase + Math.min(ohmI * 0.004, 0.035)) % 1;
+    for (let i = 0; i < 16; i++) {
+        const pt = getRectPoint(leftX, topY, rightX, botY, (ohmPhase + i / 16) % 1);
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = '#38bdf8';
         ctx.fill();
-        ctx.fillStyle = '#000';
-        ctx.font = 'bold 9px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('-', pt.x, pt.y + 3);
     }
 
     const midY = (topY + botY) / 2;
     ctx.fillStyle = '#1e293b';
     ctx.strokeStyle = '#64748b';
     ctx.lineWidth = 2;
-    ctx.fillRect(leftX - 32, midY - 48, 64, 96);
-    ctx.strokeRect(leftX - 32, midY - 48, 64, 96);
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(leftX - 18, midY - 56, 14, 8);
-    ctx.fillStyle = '#3b82f6';
-    ctx.fillRect(leftX + 4, midY - 56, 14, 8);
+    ctx.fillRect(leftX - 30, midY - 42, 60, 84);
+    ctx.strokeRect(leftX - 30, midY - 42, 60, 84);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px sans-serif';
-    ctx.fillText('બેટરી', leftX, midY - 12);
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('બેટરી', leftX, midY - 10);
     ctx.fillStyle = '#f87171';
     ctx.fillText((ohmPractice && ohmSolve === 'V') ? '??? V' : ohmV + 'V', leftX, midY + 12);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '11px sans-serif';
-    ctx.fillText('(+) ટોચ | (-) તળિયે', leftX, midY + 34);
 
     const midX = (leftX + rightX) / 2;
     ctx.fillStyle = '#090d16';
-    ctx.fillRect(midX - 55, topY - 16, 110, 32);
+    ctx.fillRect(midX - 50, topY - 14, 100, 28);
     ctx.beginPath();
     ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 3.5;
-    ctx.moveTo(midX - 50, topY);
-    for (let k = 0; k < 6; k++) {
-        ctx.lineTo(midX - 40 + k * 16, topY + (k % 2 === 0 ? -12 : 12));
-    }
-    ctx.lineTo(midX + 50, topY);
+    ctx.lineWidth = 3;
+    ctx.moveTo(midX - 45, topY);
+    for (let k = 0; k < 6; k++) ctx.lineTo(midX - 36 + k * 14, topY + (k % 2 === 0 ? -10 : 10));
+    ctx.lineTo(midX + 45, topY);
     ctx.stroke();
     ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.fillText('અવરોધ (R): ' + ((ohmPractice && ohmSolve === 'R') ? '???' : ohmR + ' Ω'), midX, topY - 24);
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('R: ' + ((ohmPractice && ohmSolve === 'R') ? '???' : ohmR + ' Ω'), midX, topY - 20);
 
     const brightness = Math.min(1, (ohmV * ohmI) / 72);
     if (brightness > 0.05) {
-        const grad = ctx.createRadialGradient(rightX, midY, 5, rightX, midY, 45 + brightness * 30);
-        grad.addColorStop(0, `rgba(253, 224, 71, ${0.9 * brightness})`);
-        grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
-        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(rightX, midY, 75, 0, Math.PI * 2);
+        ctx.arc(rightX, midY, 44 + brightness * 20, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253, 224, 71, ${0.3 * brightness})`;
         ctx.fill();
     }
     ctx.beginPath();
-    ctx.arc(rightX, midY, 26, 0, Math.PI * 2);
-    ctx.fillStyle = brightness > 0.1 ? `rgba(250, 204, 21, ${0.3 + brightness * 0.7})` : '#1e293b';
+    ctx.arc(rightX, midY, 24, 0, Math.PI * 2);
+    ctx.fillStyle = brightness > 0.1 ? '#facc15' : '#1e293b';
     ctx.fill();
     ctx.strokeStyle = '#eab308';
     ctx.lineWidth = 3;
     ctx.stroke();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px sans-serif';
+    ctx.fillStyle = brightness > 0.1 ? '#000' : '#fff';
+    ctx.font = 'bold 11px sans-serif';
     ctx.fillText('લોડ', rightX, midY + 4);
 
     ctx.beginPath();
-    ctx.arc(midX, botY, 24, 0, Math.PI * 2);
+    ctx.arc(midX, botY, 22, 0, Math.PI * 2);
     ctx.fillStyle = '#064e3b';
     ctx.fill();
     ctx.strokeStyle = '#10b981';
@@ -710,13 +683,12 @@ function drawOhmCanvas() {
     ctx.font = 'bold 11px sans-serif';
     ctx.fillText((ohmPractice && ohmSolve === 'I') ? '??? A' : ohmI + 'A', midX, botY + 4);
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText('એમીટર (Series જોડાણ)', midX, botY + 38);
+    ctx.fillText('એમીટર (Series)', midX, botY + 36);
 }
 
 function getRectPoint(x1, y1, x2, y2, t) {
     const w = x2 - x1, h = y2 - y1;
-    const perim = 2 * (w + h);
-    let d = t * perim;
+    let d = t * 2 * (w + h);
     if (d < w) return { x: x1 + d, y: y2 };
     d -= w;
     if (d < h) return { x: x2, y: y2 - d };
@@ -727,10 +699,7 @@ function getRectPoint(x1, y1, x2, y2, t) {
 }
 
 // TAB 2: AC vs DC
-let acPhase = 0;
-let acSpeed = 1;
-let acPaused = false;
-
+let acPhase = 0, acSpeed = 1, acPaused = false;
 function setAcSpeed(s) {
     acSpeed = s;
     document.getElementById('ac-speed-norm').classList.toggle('active', s === 1);
@@ -738,18 +707,18 @@ function setAcSpeed(s) {
 }
 function toggleAcPause() {
     acPaused = !acPaused;
-    document.getElementById('ac-pause-btn').textContent = acPaused ? 'ચાલુ કરો (Play)' : 'રોકો (Pause)';
+    document.getElementById('ac-pause-btn').textContent = acPaused ? 'ચાલુ કરો' : 'રોકો';
 }
 
 function drawAcDcCanvas() {
-    const setup = setupCanvas(document.getElementById('canvas-acdc'));
-    if (!setup) return;
-    const { ctx, w, h } = setup;
+    const g = getCanvasCtx('canvas-acdc');
+    if (!g) return;
+    const { ctx, w, h } = g;
     ctx.clearRect(0, 0, w, h);
 
     if (!acPaused) acPhase += 0.04 * acSpeed;
-
     const halfH = h / 2;
+
     ctx.strokeStyle = '#334155';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -757,128 +726,72 @@ function drawAcDcCanvas() {
     ctx.lineTo(w, halfH);
     ctx.stroke();
 
+    // AC Top
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 14px sans-serif';
+    ctx.font = 'bold 13px sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('૧. AC કરન્ટ સાઇન વેવ (+ અને - અર્ધચક્ર) | 50 Hz આવૃત્તિ', 16, 26);
+    ctx.fillText('૧. AC કરન્ટ સાઇન વેવ (50 Hz) — દિશા બદલાય છે', 14, 24);
 
-    const waveLeft = 24, waveRight = w * 0.58;
-    const acMidY = halfH * 0.55;
-    ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(waveLeft, acMidY);
-    ctx.lineTo(waveRight, acMidY);
-    ctx.stroke();
-
+    const wLeft = 18, wRight = Math.min(w * 0.56, w - 140), acMid = halfH * 0.56;
     ctx.beginPath();
     ctx.strokeStyle = '#0ea5e9';
-    ctx.lineWidth = 3.5;
-    for (let x = waveLeft; x <= waveRight; x += 3) {
-        const norm = (x - waveLeft) / (waveRight - waveLeft);
-        const y = acMidY - Math.sin(norm * Math.PI * 4 - acPhase) * 42;
-        if (x === waveLeft) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+    ctx.lineWidth = 3;
+    for (let x = wLeft; x <= wRight; x += 3) {
+        const y = acMid - Math.sin(((x - wLeft) / (wRight - wLeft)) * Math.PI * 4 - acPhase) * 38;
+        if (x === wLeft) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
 
-    const curVal = Math.sin(-acPhase);
-    ctx.beginPath();
-    ctx.arc(waveLeft + 40, acMidY - Math.sin((40 / (waveRight - waveLeft)) * Math.PI * 4 - acPhase) * 42, 6, 0, Math.PI * 2);
-    ctx.fillStyle = curVal >= 0 ? '#4ade80' : '#f87171';
-    ctx.fill();
+    const wireX1 = wRight + 18, wireX2 = w - 18;
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(wireX1, acMid); ctx.lineTo(wireX2, acMid); ctx.stroke();
 
-    const wireX1 = w * 0.63, wireX2 = w - 20;
-    ctx.strokeStyle = '#64748b';
-    ctx.lineWidth = 12;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(wireX1, acMidY);
-    ctx.lineTo(wireX2, acMidY);
-    ctx.stroke();
-
-    const oscOffset = Math.sin(acPhase) * 14;
-    for (let i = 0; i < 5; i++) {
-        const ex = wireX1 + 22 + i * ((wireX2 - wireX1 - 44) / 4) + oscOffset;
+    const osc = Math.sin(acPhase) * 10;
+    for (let i = 0; i < 4; i++) {
         ctx.beginPath();
-        ctx.arc(ex, acMidY, 5.5, 0, Math.PI * 2);
+        ctx.arc(wireX1 + 16 + i * ((wireX2 - wireX1 - 32) / 3) + osc, acMid, 5, 0, Math.PI * 2);
         ctx.fillStyle = '#38bdf8';
         ctx.fill();
     }
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('આગળ-પાછળ ધ્રુજતા ઇલેક્ટ્રોન્સ', (wireX1 + wireX2) / 2, acMidY + 28);
 
-    const dcTop = halfH + 26;
-    const dcMidY = halfH + halfH * 0.55;
+    // DC Bottom
+    const dcMid = halfH + halfH * 0.56;
     ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 14px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText('૨. DC કરન્ટ (સ્થિર ૧૨V / ૨૪V બેટરી સપ્લાય) | 0 Hz (એક જ દિશા)', 16, dcTop);
-
-    ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(waveLeft, dcMidY + 20);
-    ctx.lineTo(waveRight, dcMidY + 20);
-    ctx.stroke();
+    ctx.fillText('૨. DC કરન્ટ (0 Hz, 12V/24V) — એક જ દિશામાં વહે છે', 14, halfH + 24);
 
     ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(waveLeft, dcMidY - 18);
-    ctx.lineTo(waveRight, dcMidY - 18);
-    ctx.stroke();
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(wLeft, dcMid - 14); ctx.lineTo(wRight, dcMid - 14); ctx.stroke();
 
-    ctx.strokeStyle = '#64748b';
-    ctx.lineWidth = 12;
-    ctx.beginPath();
-    ctx.moveTo(wireX1, dcMidY);
-    ctx.lineTo(wireX2, dcMidY);
-    ctx.stroke();
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(wireX1, dcMid); ctx.lineTo(wireX2, dcMid); ctx.stroke();
 
-    const dcShift = (acPhase * 12) % ((wireX2 - wireX1 - 20) / 5);
-    for (let i = 0; i < 5; i++) {
-        const ex = wireX1 + 12 + i * ((wireX2 - wireX1 - 20) / 5) + dcShift;
+    const shift = (acPhase * 10) % ((wireX2 - wireX1 - 16) / 4);
+    for (let i = 0; i < 4; i++) {
         ctx.beginPath();
-        ctx.arc(ex, dcMidY, 5.5, 0, Math.PI * 2);
+        ctx.arc(wireX1 + 10 + i * ((wireX2 - wireX1 - 16) / 4) + shift, dcMid, 5, 0, Math.PI * 2);
         ctx.fillStyle = '#fbbf24';
         ctx.fill();
     }
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('એક જ દિશામાં સતત વહેતા ઇલેક્ટ્રોન્સ →', (wireX1 + wireX2) / 2, dcMidY + 28);
 }
 
-// TAB 3: 5 PARTS, ELECTRON FLOW & FUSE
-let assemblyStep = 5;
-let mainSwitchOn = true;
-let flowTheory = 'electron';
-let fuseRating = 5;
-let c5Volts = 12;
-let isShorted = false;
-let fuseBlown = false;
-let wireBurned = false;
-let c5Phase = 0;
+// TAB 3: 5 PARTS & FUSE
+let assemblyStep = 5, mainSwitchOn = true, flowTheory = 'electron', fuseRating = 5, c5Volts = 12, isShorted = false, fuseBlown = false, wireBurned = false, c5Phase = 0;
 
-function nextAssemblyStep() {
-    assemblyStep = assemblyStep >= 5 ? 1 : assemblyStep + 1;
-}
-function resetAssembly() {
-    assemblyStep = 1;
-}
+function nextAssemblyStep() { assemblyStep = assemblyStep >= 5 ? 1 : assemblyStep + 1; }
+function resetAssembly() { assemblyStep = 1; }
 function toggleMainSwitch() {
     mainSwitchOn = !mainSwitchOn;
     const btn = document.getElementById('btn-sw-toggle');
     btn.textContent = mainSwitchOn ? 'સ્વીચ: ON' : 'સ્વીચ: OFF';
     btn.className = mainSwitchOn ? 'btn btn-success' : 'btn btn-danger';
 }
-function setFlowTheory(mode) {
-    flowTheory = mode;
-    document.getElementById('btn-dir-electron').classList.toggle('active', mode === 'electron');
-    document.getElementById('btn-dir-conv').classList.toggle('active', mode === 'conv');
+function setFlowTheory(m) {
+    flowTheory = m;
+    document.getElementById('btn-dir-electron').classList.toggle('active', m === 'electron');
+    document.getElementById('btn-dir-conv').classList.toggle('active', m === 'conv');
 }
 function setFuseRating(r) {
     fuseRating = r;
@@ -891,194 +804,94 @@ function updateC5Volt() {
     c5Volts = parseInt(document.getElementById('c5-volt-slider').value);
     document.getElementById('c5-volt-lbl').textContent = c5Volts + ' V';
 }
-function triggerShortCircuit() {
-    isShorted = true;
-}
-function repairCircuit5() {
-    isShorted = false;
-    fuseBlown = false;
-    wireBurned = false;
-}
+function triggerShortCircuit() { isShorted = true; }
+function repairCircuit5() { isShorted = false; fuseBlown = false; wireBurned = false; }
 
 function drawCircuit5Canvas() {
-    const setup = setupCanvas(document.getElementById('canvas-circuit5'));
-    if (!setup) return;
-    const { ctx, w, h } = setup;
+    const g = getCanvasCtx('canvas-circuit5');
+    if (!g) return;
+    const { ctx, w, h } = g;
     ctx.clearRect(0, 0, w, h);
 
     let current = isShorted ? 50 : (c5Volts / 4);
     if (assemblyStep === 5 && mainSwitchOn && !fuseBlown && !wireBurned) {
-        if (fuseRating > 0 && current > fuseRating) {
-            fuseBlown = true;
-        } else if (fuseRating === 0 && current > 9) {
-            wireBurned = true;
-        }
+        if (fuseRating > 0 && current > fuseRating) fuseBlown = true;
+        else if (fuseRating === 0 && current > 9) wireBurned = true;
     }
-
     const activeFlow = (assemblyStep === 5 && mainSwitchOn && !fuseBlown && !wireBurned);
 
     ctx.fillStyle = '#0f172a';
-    ctx.fillRect(10, 10, w - 20, 44);
-    ctx.strokeStyle = '#334155';
-    ctx.strokeRect(10, 10, w - 20, 44);
-
-    ctx.font = 'bold 13px sans-serif';
+    ctx.fillRect(10, 10, w - 20, 42);
+    ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'left';
-    let statusMsg = `ભાગ: ${assemblyStep}/5 | `;
-    if (fuseBlown) {
-        ctx.fillStyle = '#f87171';
-        statusMsg += `⚠️ ઓવર-કરન્ટ (${current.toFixed(1)}A > ${fuseRating}A)! ફ્યુઝ ઓગળી ગયો — સર્કિટ સુરક્ષિત!`;
-    } else if (wireBurned) {
-        ctx.fillStyle = '#ef4444';
-        statusMsg += `🔥 ભયંકર શોર્ટ સર્કિટ! ફ્યુઝ ન હોવાથી વાયર બળી ગયા!`;
-    } else if (assemblyStep < 5) {
-        ctx.fillStyle = '#fbbf24';
-        statusMsg += `સર્કિટ અધૂરી છે — 'આગળનો ભાગ જોડો (+)' દબાવો`;
-    } else if (!mainSwitchOn) {
-        ctx.fillStyle = '#94a3b8';
-        statusMsg += `ઓપન સર્કિટ (સ્વીચ OFF) — કરન્ટ: 0 A`;
-    } else {
-        ctx.fillStyle = '#4ade80';
-        statusMsg += `ક્લોઝ્ડ સર્કિટ ચાલુ | કરન્ટ: ${current.toFixed(1)} A | દિશા: ${flowTheory === 'electron' ? 'ઇલેક્ટ્રોન (- થી +)' : 'પરંપરાગત (+ થી -)'}`;
-    }
-    ctx.fillText(statusMsg, 20, 36);
+    ctx.fillStyle = fuseBlown || wireBurned ? '#f87171' : '#4ade80';
+    let msg = `ભાગ ${assemblyStep}/5: `;
+    if (fuseBlown) msg += `⚠️ ફ્યુઝ (${fuseRating}A) ઓગળી ગયો — રક્ષણ મળ્યું!`;
+    else if (wireBurned) msg += `🔥 ફ્યુઝ વગર શોર્ટ સર્કિટથી વાયર બળ્યા!`;
+    else if (!mainSwitchOn) msg += `સ્વીચ OFF — 0 A`;
+    else msg += `${current.toFixed(1)} A | ${flowTheory === 'electron' ? 'ઇલેક્ટ્રોન (- થી +)' : 'પરંપરાગત (+ થી -)'}`;
+    ctx.fillText(msg, 18, 35);
 
-    const lx = Math.max(45, w * 0.13), rx = w - Math.max(45, w * 0.13);
-    const ty = 115, by = h - 75;
-    const midX = (lx + rx) / 2, midY = (ty + by) / 2;
+    const lx = 44, rx = w - 44, ty = 115, by = h - 72, midX = (lx + rx) / 2, midY = (ty + by) / 2;
 
     if (assemblyStep >= 5) {
         ctx.strokeStyle = wireBurned ? '#450a0a' : '#d97706';
-        ctx.lineWidth = 8;
+        ctx.lineWidth = 7;
         ctx.strokeRect(lx, ty, rx - lx, by - ty);
 
         if (isShorted) {
             ctx.strokeStyle = '#ef4444';
-            ctx.lineWidth = 6;
-            ctx.beginPath();
-            ctx.moveTo(midX, ty);
-            ctx.lineTo(midX, by);
-            ctx.stroke();
-            ctx.fillStyle = '#facc15';
-            ctx.font = 'bold 16px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('⚡ SHORT CIRCUIT', midX, midY);
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(midX, ty); ctx.lineTo(midX, by); ctx.stroke();
         }
-
         if (activeFlow) {
-            const dir = flowTheory === 'electron' ? 1 : -1;
-            c5Phase = (c5Phase + dir * 0.006 + 1) % 1;
-            for (let i = 0; i < 16; i++) {
-                const pt = getRectPoint(lx, ty, rx, by, (c5Phase + i / 16) % 1);
-                ctx.beginPath();
-                ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+            c5Phase = (c5Phase + (flowTheory === 'electron' ? 1 : -1) * 0.006 + 1) % 1;
+            for (let i = 0; i < 14; i++) {
+                const pt = getRectPoint(lx, ty, rx, by, (c5Phase + i / 14) % 1);
+                ctx.beginPath(); ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
                 ctx.fillStyle = flowTheory === 'electron' ? '#38bdf8' : '#f87171';
                 ctx.fill();
             }
         }
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('૫. કન્ડક્ટિંગ ડિવાઇસ (કોપર વાયર પથ)', midX, by + 26);
     }
 
     if (assemblyStep >= 1) {
-        ctx.fillStyle = '#1e3a8a';
-        ctx.strokeStyle = '#60a5fa';
-        ctx.lineWidth = 2.5;
-        ctx.fillRect(lx - 34, midY - 45, 68, 90);
-        ctx.strokeRect(lx - 34, midY - 45, 68, 90);
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('૧. સોર્સ', lx, midY - 12);
-        ctx.fillText(c5Volts + 'V બેટરી', lx, midY + 8);
-        ctx.fillStyle = '#f87171';
-        ctx.fillText('(+)', lx, ty - 10);
-        ctx.fillStyle = '#60a5fa';
-        ctx.fillText('(-)', lx, by + 18);
+        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(lx - 28, midY - 38, 56, 76);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('૧. સોર્સ', lx, midY - 6); ctx.fillText(c5Volts + 'V', lx, midY + 12);
     }
-
     if (assemblyStep >= 2) {
         const fx = lx + (rx - lx) * 0.28;
-        ctx.fillStyle = '#7f1d1d';
-        ctx.strokeStyle = '#f87171';
-        ctx.lineWidth = 2;
-        ctx.fillRect(fx - 44, ty - 18, 88, 36);
-        ctx.strokeRect(fx - 44, ty - 18, 88, 36);
-
-        ctx.strokeStyle = fuseBlown ? '#ef4444' : '#fde047';
-        ctx.lineWidth = 3;
+        ctx.fillStyle = '#7f1d1d'; ctx.fillRect(fx - 36, ty - 16, 72, 32);
+        ctx.strokeStyle = fuseBlown ? '#ef4444' : '#fde047'; ctx.lineWidth = 3;
         ctx.beginPath();
-        if (fuseRating === 0) {
-            ctx.moveTo(fx - 34, ty);
-            ctx.lineTo(fx + 34, ty);
-        } else if (fuseBlown) {
-            ctx.moveTo(fx - 34, ty);
-            ctx.lineTo(fx - 10, ty - 8);
-            ctx.moveTo(fx + 10, ty + 8);
-            ctx.lineTo(fx + 34, ty);
-        } else {
-            ctx.moveTo(fx - 34, ty);
-            ctx.quadraticCurveTo(fx - 15, ty - 10, fx, ty);
-            ctx.quadraticCurveTo(fx + 15, ty + 10, fx + 34, ty);
-        }
+        if (fuseBlown) { ctx.moveTo(fx - 26, ty); ctx.lineTo(fx - 6, ty - 6); ctx.moveTo(fx + 6, ty + 6); ctx.lineTo(fx + 26, ty); }
+        else { ctx.moveTo(fx - 26, ty); ctx.lineTo(fx + 26, ty); }
         ctx.stroke();
-
-        ctx.fillStyle = '#fca5a5';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(fuseRating === 0 ? '૨. ફ્યુઝ નથી!' : `૨. ફ્યુઝ (${fuseRating}A)`, fx, ty - 26);
+        ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(fuseRating === 0 ? '૨. ફ્યુઝ નથી' : `૨. ફ્યુઝ ${fuseRating}A`, fx, ty - 22);
     }
-
     if (assemblyStep >= 3) {
         const sx = lx + (rx - lx) * 0.72;
-        ctx.fillStyle = '#78350f';
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 2;
-        ctx.fillRect(sx - 44, ty - 18, 88, 36);
-        ctx.strokeRect(sx - 44, ty - 18, 88, 36);
-
-        ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        ctx.moveTo(sx - 25, ty);
-        if (mainSwitchOn) ctx.lineTo(sx + 25, ty);
-        else ctx.lineTo(sx + 20, ty - 16);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(sx - 36, ty - 16, 72, 32);
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(sx - 20, ty);
+        if (mainSwitchOn) ctx.lineTo(sx + 20, ty); else ctx.lineTo(sx + 16, ty - 14);
         ctx.stroke();
-
-        ctx.fillStyle = '#fde68a';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`૩. સ્વીચ (${mainSwitchOn ? 'ON' : 'OFF'})`, sx, ty - 26);
+        ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(`૩. સ્વીચ`, sx, ty - 22);
     }
-
     if (assemblyStep >= 4) {
-        if (activeFlow) {
-            ctx.beginPath();
-            ctx.arc(rx, midY, 55, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
-            ctx.fill();
-        }
-        ctx.beginPath();
-        ctx.arc(rx, midY, 30, 0, Math.PI * 2);
-        ctx.fillStyle = activeFlow ? '#facc15' : '#1e293b';
-        ctx.fill();
-        ctx.strokeStyle = '#eab308';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        ctx.fillStyle = activeFlow ? '#000' : '#fff';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'center';
+        ctx.beginPath(); ctx.arc(rx, midY, 26, 0, Math.PI * 2);
+        ctx.fillStyle = activeFlow ? '#facc15' : '#1e293b'; ctx.fill();
+        ctx.strokeStyle = '#eab308'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = activeFlow ? '#000' : '#fff'; ctx.font = 'bold 11px sans-serif';
         ctx.fillText('૪. લોડ', rx, midY + 4);
     }
 }
 
-// TAB 4: SERIES vs PARALLEL
-let spFault = false;
-let spPhase = 0;
-
+// TAB 4: SERIES & PARALLEL (Vertical stack so nothing clips on mobile)
+let spFault = false, spPhase = 0;
 function toggleSpFault() {
     spFault = !spFault;
     const btn = document.getElementById('btn-sp-fault');
@@ -1087,135 +900,78 @@ function toggleSpFault() {
 }
 
 function drawSpCanvas() {
-    const setup = setupCanvas(document.getElementById('canvas-sp'));
-    if (!setup) return;
-    const { ctx, w, h } = setup;
+    const g = getCanvasCtx('canvas-sp');
+    if (!g) return;
+    const { ctx, w, h } = g;
     ctx.clearRect(0, 0, w, h);
 
     spPhase = (spPhase + 0.008) % 1;
-    const midW = w / 2;
+    const halfH = h / 2;
 
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(midW, 10);
-    ctx.lineTo(midW, h - 10);
-    ctx.stroke();
+    // Divider
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(10, halfH); ctx.lineTo(w - 10, halfH); ctx.stroke();
 
-    ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 14px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('૧. શ્રેણી સર્કિટ (Series)', midW * 0.5, 28);
+    // TOP: SERIES
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('૧. શ્રેણી સર્કિટ (Series — એક બલ્બ ઉડે તો બધું બંધ)', 16, 24);
 
-    const sx1 = 35, sx2 = midW - 25, sy1 = 75, sy2 = h - 75;
-    ctx.strokeStyle = '#0284c7';
-    ctx.lineWidth = 5;
+    const sx1 = 36, sx2 = w - 36, sy1 = 56, sy2 = halfH - 34;
+    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 4;
     ctx.strokeRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
 
-    ctx.fillStyle = '#1e3a8a';
-    ctx.fillRect(sx1 - 14, (sy1 + sy2) / 2 - 28, 28, 56);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 10px sans-serif';
-    ctx.fillText('12V', sx1, (sy1 + sy2) / 2 + 4);
-
-    const b1x = sx1 + (sx2 - sx1) * 0.35;
-    const b2x = sx1 + (sx2 - sx1) * 0.72;
-    drawMiniBulb(ctx, b1x, sy1, !spFault, 0.5, spFault ? '❌ તૂટેલ' : '6V');
-    drawMiniBulb(ctx, b2x, sy1, !spFault, 0.5, spFault ? '0V (બંધ)' : '6V');
+    const b1x = sx1 + (sx2 - sx1) * 0.35, b2x = sx1 + (sx2 - sx1) * 0.72;
+    drawBulbNode(ctx, b1x, sy1, !spFault, spFault ? '❌ તૂટેલ' : '6V');
+    drawBulbNode(ctx, b2x, sy1, !spFault, spFault ? '0V' : '6V');
 
     if (!spFault) {
         for (let i = 0; i < 10; i++) {
             const pt = getRectPoint(sx1, sy1, sx2, sy2, (spPhase + i / 10) % 1);
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-            ctx.fillStyle = '#38bdf8';
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#38bdf8'; ctx.fill();
         }
     }
-    ctx.fillStyle = spFault ? '#f87171' : '#cbd5e1';
-    ctx.font = '12px sans-serif';
-    ctx.fillText(spFault ? 'એક બલ્બ તૂટતા આખી સર્કિટ બંધ!' : 'સમાન કરન્ટ, અડધો પ્રકાશ (6V + 6V)', midW * 0.5, h - 25);
 
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 14px sans-serif';
-    ctx.fillText('૨. સમાંતર સર્કિટ (Parallel)', midW * 1.5, 28);
+    // BOTTOM: PARALLEL
+    const pBase = halfH;
+    ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('૨. સમાંતર સર્કિટ (Parallel — બલ્બ-૧ ઉડે તો પણ બલ્બ-૨ ચાલુ)', 16, pBase + 24);
 
-    const px1 = midW + 30, px2 = w - 30, py1 = 75, py2 = h - 75;
-    const branch1X = px1 + (px2 - px1) * 0.52;
-    const branch2X = px2;
+    const px1 = 36, px2 = w - 36, py1 = pBase + 56, py2 = h - 30;
+    const br1 = px1 + (px2 - px1) * 0.52;
+    ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4;
+    ctx.strokeRect(px1, py1, px2 - px1, py2 - py1);
+    ctx.beginPath(); ctx.moveTo(br1, py1); ctx.lineTo(br1, py2); ctx.stroke();
 
-    ctx.strokeStyle = '#d97706';
-    ctx.lineWidth = 5;
-    ctx.strokeRect(px1, py1, branch2X - px1, py2 - py1);
-    ctx.beginPath();
-    ctx.moveTo(branch1X, py1);
-    ctx.lineTo(branch1X, py2);
-    ctx.stroke();
-
-    ctx.fillStyle = '#1e3a8a';
-    ctx.fillRect(px1 - 14, (py1 + py2) / 2 - 28, 28, 56);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 10px sans-serif';
-    ctx.fillText('12V', px1, (py1 + py2) / 2 + 4);
-
-    const midPy = (py1 + py2) / 2;
-    drawMiniBulb(ctx, branch1X, midPy, !spFault, 1.0, spFault ? '❌ તૂટેલ' : '12V');
-    drawMiniBulb(ctx, branch2X, midPy, true, 1.0, '12V (ચાલુ)');
+    const pMidY = (py1 + py2) / 2;
+    drawBulbNode(ctx, br1, pMidY, !spFault, spFault ? '❌ તૂટેલ' : '12V');
+    drawBulbNode(ctx, px2, pMidY, true, '12V');
 
     for (let i = 0; i < 10; i++) {
-        const pt = getRectPoint(px1, py1, branch2X, py2, (spPhase * 1.4 + i / 10) % 1);
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#fbbf24';
-        ctx.fill();
+        const pt = getRectPoint(px1, py1, px2, py2, (spPhase * 1.3 + i / 10) % 1);
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#fbbf24'; ctx.fill();
     }
-    ctx.fillStyle = '#4ade80';
-    ctx.font = '12px sans-serif';
-    ctx.fillText(spFault ? 'બલ્બ-૧ તૂટવા છતાં બલ્બ-૨ પૂર્ણ પ્રકાશિત!' : 'દરેક લોડને પૂર્ણ 12V અને વધુ પ્રકાશ', midW * 1.5, h - 25);
 }
 
-function drawMiniBulb(ctx, x, y, isOn, intensity, label) {
+function drawBulbNode(ctx, x, y, isOn, tag) {
     if (isOn) {
-        ctx.beginPath();
-        ctx.arc(x, y, 26 * intensity + 8, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(250, 204, 21, ${0.35 * intensity})`;
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.28)'; ctx.fill();
     }
-    ctx.beginPath();
-    ctx.arc(x, y, 16, 0, Math.PI * 2);
-    ctx.fillStyle = isOn ? (intensity > 0.7 ? '#facc15' : '#ca8a04') : '#1e293b';
-    ctx.fill();
-    ctx.strokeStyle = '#fef08a';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(label, x, y + 30);
+    ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2);
+    ctx.fillStyle = isOn ? '#facc15' : '#1e293b'; ctx.fill();
+    ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(tag, x, y + 24);
 }
 
-// TAB 5: 3D AUTOMOBILE WIRING & EARTHING
-let carRotY = -0.55;
-let carRotX = 0.35;
-let carZoom = 1.05;
-let isDraggingCar = false;
-let lastMouseX = 0, lastMouseY = 0;
-let hornPressed = false;
-let headlightOn = false;
-let poleType = 'single';
-let earthFault = false;
-let carPhase = 0;
-let audioCtx = null, hornOsc = null;
+// TAB 5: 3D CAR WIRING
+let carRotY = -0.55, carRotX = 0.35, carZoom = 1.0, isDraggingCar = false, lastX = 0, lastY = 0;
+let hornPressed = false, headlightOn = false, poleType = 'single', earthFault = false, carPhase = 0, audioCtx = null, hornOsc = null;
 
-function zoomCar(delta) {
-    carZoom = Math.min(1.6, Math.max(0.65, carZoom + delta));
-}
-function resetCarView() {
-    carRotY = -0.55;
-    carRotX = 0.35;
-    carZoom = 1.05;
-}
+function zoomCar(d) { carZoom = Math.min(1.5, Math.max(0.7, carZoom + d)); }
+function resetCarView() { carRotY = -0.55; carRotX = 0.35; carZoom = 1.0; }
 function toggleHeadlight() {
     headlightOn = !headlightOn;
     const btn = document.getElementById('btn-headlight');
@@ -1230,10 +986,9 @@ function setPoleType(t) {
 function toggleEarthFault() {
     earthFault = !earthFault;
     const btn = document.getElementById('btn-earth-fault');
-    btn.textContent = earthFault ? '✅ અર્થ વાયર જોડો' : '⚠️ અર્થ વાયર કાપો / કાટ';
+    btn.textContent = earthFault ? '✅ અર્થ જોડો' : '⚠️ અર્થ વાયર કાપો';
     btn.className = earthFault ? 'btn btn-success' : 'btn btn-danger';
 }
-
 function pressHorn(state) {
     hornPressed = state;
     try {
@@ -1242,45 +997,35 @@ function pressHorn(state) {
             if (audioCtx.state === 'suspended') audioCtx.resume();
             if (!hornOsc) {
                 hornOsc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                hornOsc.type = 'sawtooth';
-                hornOsc.frequency.value = 420;
-                gain.gain.value = 0.08;
-                hornOsc.connect(gain);
-                gain.connect(audioCtx.destination);
-                hornOsc.start();
+                const g = audioCtx.createGain();
+                hornOsc.type = 'sawtooth'; hornOsc.frequency.value = 420; g.gain.value = 0.08;
+                hornOsc.connect(g); g.connect(audioCtx.destination); hornOsc.start();
             }
         } else if (hornOsc) {
-            hornOsc.stop();
-            hornOsc.disconnect();
-            hornOsc = null;
+            hornOsc.stop(); hornOsc.disconnect(); hornOsc = null;
         }
     } catch (e) {}
 }
 
-const carCanvasEl = document.getElementById('canvas-car3d');
-carCanvasEl.addEventListener('mousedown', e => { isDraggingCar = true; lastMouseX = e.clientX; lastMouseY = e.clientY; });
+const carEl = document.getElementById('canvas-car3d');
+carEl.addEventListener('mousedown', e => { isDraggingCar = true; lastX = e.clientX; lastY = e.clientY; });
 window.addEventListener('mouseup', () => isDraggingCar = false);
 window.addEventListener('mousemove', e => {
     if (!isDraggingCar) return;
-    carRotY += (e.clientX - lastMouseX) * 0.01;
-    carRotX = Math.max(0.1, Math.min(1.1, carRotX + (e.clientY - lastMouseY) * 0.01));
-    lastMouseX = e.clientX; lastMouseY = e.clientY;
+    carRotY += (e.clientX - lastX) * 0.01;
+    carRotX = Math.max(0.1, Math.min(1.1, carRotX + (e.clientY - lastY) * 0.01));
+    lastX = e.clientX; lastY = e.clientY;
 });
-carCanvasEl.addEventListener('touchstart', e => {
-    if (e.touches.length === 1) {
-        isDraggingCar = true;
-        lastMouseX = e.touches[0].clientX;
-        lastMouseY = e.touches[0].clientY;
-    }
+carEl.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) { isDraggingCar = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; }
 }, { passive: true });
-carCanvasEl.addEventListener('touchmove', e => {
+carEl.addEventListener('touchmove', e => {
     if (!isDraggingCar || e.touches.length !== 1) return;
-    carRotY += (e.touches[0].clientX - lastMouseX) * 0.012;
-    carRotX = Math.max(0.1, Math.min(1.1, carRotX + (e.touches[0].clientY - lastMouseY) * 0.012));
-    lastMouseX = e.touches[0].clientX; lastMouseY = e.touches[0].clientY;
+    carRotY += (e.touches[0].clientX - lastX) * 0.012;
+    carRotX = Math.max(0.1, Math.min(1.1, carRotX + (e.touches[0].clientY - lastY) * 0.012));
+    lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
 }, { passive: true });
-carCanvasEl.addEventListener('touchend', () => isDraggingCar = false);
+carEl.addEventListener('touchend', () => isDraggingCar = false);
 
 function project3D(x, y, z, cx, cy, scale) {
     const x1 = x * Math.cos(carRotY) - z * Math.sin(carRotY);
@@ -1288,169 +1033,90 @@ function project3D(x, y, z, cx, cy, scale) {
     const y2 = y * Math.cos(carRotX) - z1 * Math.sin(carRotX);
     return { x: cx + x1 * scale, y: cy + y2 * scale };
 }
-
 function drawLine3D(ctx, pts, color, width, cx, cy, scale, dashed = false) {
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width;
     if (dashed) ctx.setLineDash([6, 6]);
     ctx.beginPath();
     pts.forEach((p, idx) => {
         const pr = project3D(p[0], p[1], p[2], cx, cy, scale);
-        if (idx === 0) ctx.moveTo(pr.x, pr.y);
-        else ctx.lineTo(pr.x, pr.y);
+        if (idx === 0) ctx.moveTo(pr.x, pr.y); else ctx.lineTo(pr.x, pr.y);
     });
-    ctx.stroke();
-    ctx.restore();
+    ctx.stroke(); ctx.restore();
 }
 
 function drawCar3DCanvas() {
-    const setup = setupCanvas(document.getElementById('canvas-car3d'));
-    if (!setup) return;
-    const { ctx, w, h } = setup;
+    const g = getCanvasCtx('canvas-car3d');
+    if (!g) return;
+    const { ctx, w, h } = g;
     ctx.clearRect(0, 0, w, h);
 
     carPhase = (carPhase + 0.025) % 1;
-    const cx = w / 2, cy = h / 2 + 15;
-    const scale = Math.min(w, h) / 360 * carZoom;
+    const cx = w / 2, cy = h / 2 + 18, scale = Math.min(w, h) / 340 * carZoom;
 
-    const chassisColor = earthFault ? '#7f1d1d' : '#64748b';
-    drawLine3D(ctx, [[-140, 20, -55], [140, 20, -55], [140, 20, 55], [-140, 20, 55], [-140, 20, -55]], chassisColor, 6, cx, cy, scale);
-    drawLine3D(ctx, [[-60, 20, -55], [-60, 20, 55]], chassisColor, 4, cx, cy, scale);
-    drawLine3D(ctx, [[50, 20, -55], [50, 20, 55]], chassisColor, 4, cx, cy, scale);
+    drawLine3D(ctx, [[-130, 20, -50], [130, 20, -50], [130, 20, 50], [-130, 20, 50], [-130, 20, -50]], earthFault ? '#7f1d1d' : '#64748b', 5, cx, cy, scale);
+    drawLine3D(ctx, [[-75, 20, -45], [-40, -50, -42], [50, -50, -42], [85, 20, -45]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
+    drawLine3D(ctx, [[-75, 20, 45], [-40, -50, 42], [50, -50, 42], [85, 20, 45]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
 
-    [[-95, 35, -68], [-95, 35, 68], [95, 35, -68], [95, 35, 68]].forEach(wp => {
-        const p = project3D(wp[0], wp[1], wp[2], cx, cy, scale);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 20 * scale, 0, Math.PI * 2);
-        ctx.fillStyle = '#0f172a';
-        ctx.fill();
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-    });
+    const bat = [70, 0, -30], fuse = [90, -5, 0], horn = [128, 10, -22], lamp = [128, 5, 32], steer = [22, -28, -22], earth = [80, 20, -50];
 
-    drawLine3D(ctx, [[-80, 20, -50], [-40, -55, -45], [55, -55, -45], [90, 20, -50]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
-    drawLine3D(ctx, [[-80, 20, 50], [-40, -55, 45], [55, -55, 45], [90, 20, 50]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
-    drawLine3D(ctx, [[-40, -55, -45], [-40, -55, 45]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
-    drawLine3D(ctx, [[55, -55, -45], [55, -55, 45]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
-
-    const batPos = [75, 0, -35];
-    const fusePos = [95, -5, 0];
-    const hornPos = [138, 10, -25];
-    const lampPos = [138, 5, 35];
-    const steerPos = [25, -30, -25];
-    const earthBolt = [85, 20, -55];
-
-    drawLine3D(ctx, [batPos, fusePos, hornPos], '#ef4444', 3.5, cx, cy, scale);
-    drawLine3D(ctx, [fusePos, lampPos], '#ef4444', 3.5, cx, cy, scale);
-    drawLine3D(ctx, [hornPos, steerPos], '#f97316', 2.5, cx, cy, scale);
+    drawLine3D(ctx, [bat, fuse, horn], '#ef4444', 3, cx, cy, scale);
+    drawLine3D(ctx, [fuse, lamp], '#ef4444', 3, cx, cy, scale);
+    drawLine3D(ctx, [horn, steer], '#f97316', 2.5, cx, cy, scale);
 
     if (poleType === 'single') {
-        drawLine3D(ctx, [batPos, earthBolt], earthFault ? '#ef4444' : '#10b981', 4, cx, cy, scale, earthFault);
-        drawLine3D(ctx, [lampPos, [135, 20, 35]], '#10b981', 3, cx, cy, scale);
-        drawLine3D(ctx, [steerPos, [25, 20, -25]], '#10b981', 3, cx, cy, scale);
+        drawLine3D(ctx, [bat, earth], earthFault ? '#ef4444' : '#10b981', 3.5, cx, cy, scale, earthFault);
     } else {
-        drawLine3D(ctx, [lampPos, [90, 15, 35], batPos], '#3b82f6', 3, cx, cy, scale);
-        drawLine3D(ctx, [steerPos, [40, 10, -35], batPos], '#3b82f6', 3, cx, cy, scale);
+        drawLine3D(ctx, [lamp, [85, 15, 32], bat], '#3b82f6', 3, cx, cy, scale);
     }
 
-    const hornActive = hornPressed && (!earthFault || poleType === 'double');
     const lampActive = headlightOn && (!earthFault || poleType === 'double');
-
-    if (hornActive) {
-        const pH = project3D(hornPos[0], hornPos[1], hornPos[2], cx, cy, scale);
-        ctx.beginPath();
-        ctx.arc(pH.x, pH.y, 18 + Math.sin(carPhase * 20) * 6, 0, Math.PI * 2);
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-    }
-
     if (lampActive) {
-        const pL = project3D(lampPos[0], lampPos[1], lampPos[2], cx, cy, scale);
-        const pBeam = project3D(lampPos[0] + 95, lampPos[1] + 10, lampPos[2], cx, cy, scale);
-        const grad = ctx.createLinearGradient(pL.x, pL.y, pBeam.x, pBeam.y);
-        grad.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
-        grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        const pL = project3D(lamp[0], lamp[1], lamp[2], cx, cy, scale);
+        const pB = project3D(lamp[0] + 85, lamp[1] + 8, lamp[2], cx, cy, scale);
+        const grad = ctx.createLinearGradient(pL.x, pL.y, pB.x, pB.y);
+        grad.addColorStop(0, 'rgba(254,240,138,0.8)'); grad.addColorStop(1, 'rgba(254,240,138,0)');
         ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(pL.x, pL.y - 6);
-        ctx.lineTo(pBeam.x, pBeam.y - 35);
-        ctx.lineTo(pBeam.x, pBeam.y + 35);
-        ctx.lineTo(pL.x, pL.y + 6);
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(pL.x, pL.y - 5); ctx.lineTo(pB.x, pB.y - 28); ctx.lineTo(pB.x, pB.y + 28); ctx.lineTo(pL.x, pL.y + 5); ctx.fill();
     }
 
-    drawNode3D(ctx, batPos, '#1d4ed8', '12V બેટરી', cx, cy, scale);
-    drawNode3D(ctx, fusePos, '#dc2626', 'ફ્યુઝ', cx, cy, scale);
-    drawNode3D(ctx, hornPos, hornActive ? '#f59e0b' : '#475569', 'હોર્ન', cx, cy, scale);
-    drawNode3D(ctx, lampPos, lampActive ? '#facc15' : '#475569', 'હેડલાઈટ', cx, cy, scale);
-    drawNode3D(ctx, steerPos, hornPressed ? '#fb923c' : '#334155', 'સ્ટીયરિંગ બટન', cx, cy, scale);
-    if (poleType === 'single') {
-        drawNode3D(ctx, earthBolt, earthFault ? '#ef4444' : '#10b981', earthFault ? '❌ અર્થ કટ!' : 'ચેસીસ અર્થ (-)', cx, cy, scale);
-    }
-
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-    ctx.fillRect(10, 10, w - 20, 38);
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(`મોડ: ${poleType === 'single' ? 'સિંગલ પોલ (લોખંડની ચેસીસ રિટર્ન પથ તરીકે)' : 'ડબલ પોલ (અલગ નેગેટિવ વાયર)'} | આંગળી/માઉસથી ગાડી ફેરવો`, 18, 33);
+    drawNode3D(ctx, bat, '#1d4ed8', '12V બેટરી', cx, cy, scale);
+    drawNode3D(ctx, fuse, '#dc2626', 'ફ્યુઝ', cx, cy, scale);
+    drawNode3D(ctx, horn, (hornPressed && (!earthFault || poleType === 'double')) ? '#f59e0b' : '#475569', 'હોર્ન', cx, cy, scale);
+    drawNode3D(ctx, lamp, lampActive ? '#facc15' : '#475569', 'હેડલાઈટ', cx, cy, scale);
+    drawNode3D(ctx, steer, '#334155', 'સ્વીચ', cx, cy, scale);
+    if (poleType === 'single') drawNode3D(ctx, earth, earthFault ? '#ef4444' : '#10b981', earthFault ? '❌ અર્થ કટ' : 'ચેસીસ અર્થ', cx, cy, scale);
 }
 
 function drawNode3D(ctx, pos, color, label, cx, cy, scale) {
     const p = project3D(pos[0], pos[1], pos[2], cx, cy, scale);
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 9 * scale, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.font = 'bold 11px sans-serif';
-    const tw = ctx.measureText(label).width;
-    ctx.fillStyle = 'rgba(9, 13, 22, 0.8)';
-    ctx.fillRect(p.x - tw / 2 - 4, p.y - 24 * scale - 10, tw + 8, 16);
-    ctx.fillStyle = '#fff';
-    ctx.textAlign = 'center';
-    ctx.fillText(label, p.x, p.y - 24 * scale + 2);
+    ctx.beginPath(); ctx.arc(p.x, p.y, 8 * scale, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+    ctx.fillText(label, p.x, p.y - 16 * scale);
 }
 
-// TAB 6: MCQ PRACTICE TEST LAB
+// TAB 6: MCQ QUIZ
 const questionBank = [
-    { q: "મોર્ડન ઇલેક્ટ્રોન થિયરી મુજબ વાહકમાં ઇલેક્ટ્રોન્સની સાચી વહન દિશા કઈ છે?", opts: ["નેગેટિવ (-) થી પોઝિટિવ (+) તરફ", "પોઝિટિવ (+) થી નેગેટિવ (-) તરફ", "ફક્ત ઉપરથી નીચે", "દિશા હોતી નથી"], ans: 0, exp: "વૈજ્ઞાનિક તથ્ય મુજબ વાહકમાં ઇલેક્ટ્રોન નેગેટિવ (-) થી પોઝિટિવ (+) તરફ વહે છે." },
-    { q: "ઓહમનો નિયમ (Ohm's Law) નું સાચું સૂત્ર કયું છે?", opts: ["I = V / R", "I = V × R", "R = I / V", "V = I / R"], ans: 0, exp: "અચળ ઉષ્ણતામાને વીજપ્રવાહ (I) વોલ્ટેજ (V) ના સમપ્રમાણમાં અને અવરોધ (R) ના વ્યસ્ત પ્રમાણમાં હોય છે (I = V/R)." },
-    { q: "સર્કિટમાં કરન્ટ (I) માપવા માટે એમીટર કેવી રીતે જોડવામાં આવે છે?", opts: ["લોડ સાથે શ્રેણીમાં (Series)", "લોડ સાથે સમાંતર (Parallel)", "ફક્ત બેટરીની બહાર", "અર્થિંગ સાથે"], ans: 0, exp: "એમીટર હંમેશા લોડ સાથે શ્રેણીમાં (Series) જોડાય છે." },
-    { q: "વોલ્ટેજ (V) માપવા માટે વોલ્ટમીટર કેવી રીતે જોડવામાં આવે છે?", opts: ["લોડ સાથે સમાંતર (Parallel)", "લોડ સાથે શ્રેણીમાં (Series)", "ફ્યુઝની જગ્યાએ", "સ્વીચની અંદર"], ans: 0, exp: "વોલ્ટમીટર લોડ સાથે સમાંતર (Parallel) જોડાય છે." },
-    { q: "ભારતમાં ઘરેલુ AC સપ્લાયની આવૃત્તિ (Frequency) કેટલી હોય છે?", opts: ["50 Hz", "0 Hz", "12 Hz", "100 Hz"], ans: 0, exp: "AC કરન્ટ સાઇન વેવ સ્વરૂપે 50 Hz આવૃત્તિ સાથે દિશા બદલે છે, જ્યારે DC કરન્ટ 0 Hz હોય છે." },
-    { q: "ઓટોમોબાઇલ બેટરીમાંથી કયા પ્રકારનો કરન્ટ મળે છે?", opts: ["DC કરન્ટ (Direct Current)", "AC કરન્ટ (Alternating Current)", "સાઇન વેવ કરન્ટ", "ફેઝ કરન્ટ"], ans: 0, exp: "બેટરી (12V / 24V) હંમેશા એક જ દિશામાં વહેતો DC કરન્ટ આપે છે." },
-    { q: "ઇલેક્ટ્રિક સર્કિટના મુખ્ય કેટલા ભાગો હોય છે?", opts: ["૫ ભાગો", "૨ ભાગો", "૩ ભાગો", "૭ ભાગો"], ans: 0, exp: "સર્કિટના ૫ ભાગો: ૧. સપ્લાય સોર્સ, ૨. સેફ્ટી ડિવાઇસ, ૩. કંટ્રોલિંગ ડિવાઇસ, ૪. કન્ઝ્યુમિંગ ડિવાઇસ, ૫. કન્ડક્ટિંગ ડિવાઇસ." },
-    { q: "શોર્ટ સર્કિટ સમયે ઓગળીને સર્કિટનું રક્ષણ કરનાર ભાગ કયો છે?", opts: ["સેફ્ટી ડિવાઇસ (ફ્યુઝ)", "કંટ્રોલિંગ ડિવાઇસ (સ્વીચ)", "કન્ઝ્યુમિંગ ડિવાઇસ (લોડ)", "કન્ડક્ટિંગ ડિવાઇસ"], ans: 0, exp: "ફ્યુઝ એ સેફ્ટી ડિવાઇસ છે જે અતિશય કરન્ટ વહેતા ઓગળી જઈને વાયરિંગ અને ઉપકરણોને બચાવે છે." },
-    { q: "નીચેનામાંથી કયો પદાર્થ શ્રેષ્ઠ સુવાહક (Conductor) છે?", opts: ["તાંબુ (Copper)", "રબર", "માઇકા", "પોર્સેલીન"], ans: 0, exp: "તાંબુ (Copper) અને એલ્યુમિનિયમ ઓછામાં ઓછો અવરોધ ધરાવતા સુવાહકો છે." },
-    { q: "ડાયોડ, ટ્રાન્ઝિસ્ટર અને IC બનાવવા કયા પદાર્થો વપરાય છે?", opts: ["અર્ધવાહકો (Semiconductors)", "અવાહકો (Insulators)", "માઇકા", "બેકેલાઇટ"], ans: 0, exp: "સિલિકોન અને જર્મેનિયમ જેવા અર્ધવાહકો ઇલેક્ટ્રોનિક IC અને ડાયોડમાં વપરાય છે." },
-    { q: "શ્રેણી સર્કિટ (Series Circuit) ની મુખ્ય લાક્ષણિકતા કઈ છે?", opts: ["દરેક લોડમાં સમાન કરન્ટ વહે છે", "દરેક લોડને સમાન વોલ્ટેજ મળે છે", "એક બલ્બ ઉડે તો બીજો ચાલુ રહે", "કોઈ અવરોધ હોતો નથી"], ans: 0, exp: "શ્રેણી જોડાણમાં બધા લોડ એક જ લાઇનમાં હોવાથી દરેક લોડમાં સમાન કરન્ટ વહે છે." },
-    { q: "સમાંતર સર્કિટ (Parallel Circuit) ની મુખ્ય લાક્ષણિકતા કઈ છે?", opts: ["દરેક લોડને સમાન વોલ્ટેજ મળે છે", "બધા લોડ એક જ લાઇનમાં હોય છે", "એક બલ્બ બંધ થાય તો બધા બંધ થાય", "કરન્ટ વહેતો નથી"], ans: 0, exp: "સમાંતર સર્કિટમાં દરેક લોડને સ્વતંત્ર સપ્લાય માર્ગ મળતો હોવાથી સમાન વોલ્ટેજ મળે છે." },
-    { q: "ઓટોમોબાઇલમાં કયા પ્રકારનું વાયરિંગ વપરાય છે?", opts: ["સિંગલ પોલ વાયરિંગ (ચેસીસ અર્થ)", "ડબલ પોલ વાયરિંગ", "થ્રી ફેઝ વાયરિંગ", "ન્યુટ્રલ વાયરિંગ"], ans: 0, exp: "ઓટોમોબાઇલમાં સિંગલ પોલ વાયરિંગ વપરાય છે, જેમાં ધાતુની ચેસીસ રિટર્ન પથ (-) તરીકે કાર્ય કરે છે." },
-    { q: "અર્થિંગ (Earthing) વાયરનો પ્રમાણભૂત રંગ કયો હોય છે?", opts: ["લીલો અથવા લીલો-પીળો", "લાલ", "કાળો", "વાદળી"], ans: 0, exp: "માનવ સુરક્ષા માટે અર્થિંગ વાયરનો રંગ લીલો અથવા લીલો-પીળો રાખવામાં આવે છે." },
-    { q: "આધુનિક ઓટોમોબાઇલમાં સૌથી વધુ કયા ઇન્સ્યુલેશન વાળા વાયર વપરાય છે?", opts: ["PVC ઇન્સ્યુલેટેડ વાયર", "કોટન બ્રેડેડ વાયર", "ઉઘાડા તાર", "કાગળ વીંટાળેલા વાયર"], ans: 0, exp: "કોપર તાર પર મજબૂત પ્લાસ્ટિક આવરણ હોવાથી PVC ઇન્સ્યુલેટેડ વાયર ઓટોમોબાઇલમાં સૌથી વધુ વપરાય છે." }
+    { q: "મોર્ડન ઇલેક્ટ્રોન થિયરી મુજબ વાહકમાં ઇલેક્ટ્રોન્સની સાચી વહન દિશા કઈ છે?", opts: ["નેગેટિવ (-) થી પોઝિટિવ (+) તરફ", "પોઝિટિવ (+) થી નેગેટિવ (-) તરફ", "ફક્ત ઉપરથી નીચે", "દિશા હોતી નથી"], ans: 0, exp: "ઇલેક્ટ્રોન હંમેશા નેગેટિવ (-) થી પોઝિટિવ (+) તરફ વહે છે." },
+    { q: "ઓહમનો નિયમ (Ohm's Law) નું સાચું સૂત્ર કયું છે?", opts: ["I = V / R", "I = V × R", "R = I / V", "V = I / R"], ans: 0, exp: "વીજપ્રવાહ I = V / R (અવરોધ વધતાં કરન્ટ ઘટે છે)." },
+    { q: "એમીટર સર્કિટમાં કેવી રીતે જોડાય છે?", opts: ["લોડ સાથે શ્રેણીમાં (Series)", "લોડ સાથે સમાંતર (Parallel)", "અર્થિંગ સાથે", "બહાર"], ans: 0, exp: "એમીટર હંમેશા લોડ સાથે શ્રેણીમાં (Series) જોડાય છે." },
+    { q: "વોલ્ટમીટર સર્કિટમાં કેવી રીતે જોડાય છે?", opts: ["લોડ સાથે સમાંતર (Parallel)", "લોડ સાથે શ્રેણીમાં (Series)", "ફ્યુઝ પર", "સ્વીચ પર"], ans: 0, exp: "વોલ્ટમીટર લોડ સાથે સમાંતર (Parallel) જોડાય છે." },
+    { q: "ભારતમાં AC સપ્લાયની આવૃત્તિ કેટલી હોય છે?", opts: ["50 Hz", "0 Hz", "12 Hz", "24 Hz"], ans: 0, exp: "AC સાઇન વેવ 50 Hz આવૃત્તિ ધરાવે છે, જ્યારે DC 0 Hz હોય છે." },
+    { q: "સર્કિટના મુખ્ય કેટલા ભાગો હોય છે?", opts: ["૫ ભાગો", "૨ ભાગો", "૩ ભાગો", "૬ ભાગો"], ans: 0, exp: "સોર્સ, સેફ્ટી ડિવાઇસ, કંટ્રોલિંગ ડિવાઇસ, કન્ઝ્યુમિંગ ડિવાઇસ અને કન્ડક્ટિંગ ડિવાઇસ." },
+    { q: "શોર્ટ સર્કિટ સમયે ઓગળીને રક્ષણ આપનાર ભાગ કયો છે?", opts: ["ફ્યુઝ (Safety Device)", "સ્વીચ", "લોડ", "વાયર"], ans: 0, exp: "ફ્યુઝ અતિશય કરન્ટ વહેતા ઓગળી જઈ સર્કિટનું રક્ષણ કરે છે." },
+    { q: "શ્રેણી સર્કિટમાં એક બલ્બ ઉડે તો શું થાય?", opts: ["આખી સર્કિટ બંધ થાય", "બીજો બલ્બ ચાલુ રહે", "વોલ્ટેજ બમણો થાય", "ફ્યુઝ ઉડે"], ans: 0, exp: "શ્રેણી સર્કિટમાં એક જ રસ્તો હોવાથી બલ્બ ઉડતા પ્રવાહ અટકે છે." },
+    { q: "ઓટોમોબાઇલમાં કયું વાયરિંગ વપરાય છે?", opts: ["સિંગલ પોલ (ચેસીસ અર્થ)", "ડબલ પોલ", "થ્રી ફેઝ", "AC વાયરિંગ"], ans: 0, exp: "ઓટોમોબાઇલમાં ધાતુની ચેસીસ રિટર્ન પથ તરીકે વપરાય છે." },
+    { q: "અર્થિંગ વાયરનો રંગ કયો હોય છે?", opts: ["લીલો અથવા લીલો-પીળો", "લાલ", "કાળો", "વાદળી"], ans: 0, exp: "અર્થિંગ વાયરનો રંગ લીલો અથવા લીલો-પીળો હોય છે." }
 ];
 
-let quizQuestions = [];
-let qIndex = 0;
-let qScore = 0;
-let qAnswered = false;
-
+let quizQuestions = [], qIndex = 0, qScore = 0, qAnswered = false;
 function startNewQuiz() {
-    quizQuestions = [...questionBank].sort(() => Math.random() - 0.5).slice(0, 10);
-    qIndex = 0;
-    qScore = 0;
+    quizQuestions = [...questionBank].sort(() => Math.random() - 0.5);
+    qIndex = 0; qScore = 0;
     document.getElementById('quiz-container').style.display = 'block';
     document.getElementById('quiz-result').style.display = 'none';
     renderQuizQuestion();
 }
-
 function renderQuizQuestion() {
     qAnswered = false;
     const item = quizQuestions[qIndex];
@@ -1461,72 +1127,53 @@ function renderQuizQuestion() {
     document.getElementById('quiz-next-btn').style.display = 'none';
 
     const correctText = item.opts[item.ans];
-    const shuffledOpts = [...item.opts].sort(() => Math.random() - 0.5);
-
     const optsDiv = document.getElementById('quiz-options');
     optsDiv.innerHTML = '';
-    shuffledOpts.forEach(optText => {
-        const btn = document.createElement('button');
-        btn.className = 'quiz-option';
-        btn.textContent = optText;
-        btn.onclick = () => selectQuizOption(btn, optText === correctText, correctText, item.exp);
-        optsDiv.appendChild(btn);
+    [...item.opts].sort(() => Math.random() - 0.5).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'quiz-option'; b.textContent = opt;
+        b.onclick = () => selectQuizOption(b, opt === correctText, correctText, item.exp);
+        optsDiv.appendChild(b);
     });
 }
-
-function selectQuizOption(clickedBtn, isCorrect, correctText, exp) {
+function selectQuizOption(btn, isCorrect, correctText, exp) {
     if (qAnswered) return;
     qAnswered = true;
-    const allBtns = document.querySelectorAll('.quiz-option');
-    allBtns.forEach(b => {
+    document.querySelectorAll('.quiz-option').forEach(b => {
         b.disabled = true;
         if (b.textContent === correctText) b.classList.add('correct');
     });
-    if (isCorrect) {
-        qScore++;
-        document.getElementById('quiz-score-live').textContent = `સ્કોર: ${qScore}`;
-    } else {
-        clickedBtn.classList.add('wrong');
-    }
-    const expBox = document.getElementById('quiz-explanation');
-    expBox.innerHTML = `<strong>${isCorrect ? '✅ સાચો જવાબ!' : '❌ ખોટો જવાબ!'}</strong> ${exp}`;
-    expBox.style.display = 'block';
+    if (isCorrect) { qScore++; document.getElementById('quiz-score-live').textContent = `સ્કોર: ${qScore}`; }
+    else btn.classList.add('wrong');
+    const eb = document.getElementById('quiz-explanation');
+    eb.innerHTML = `<strong>${isCorrect ? '✅ સાચો!' : '❌ ખોટો!'}</strong> ${exp}`;
+    eb.style.display = 'block';
     document.getElementById('quiz-next-btn').style.display = 'inline-block';
 }
-
 function nextQuizQuestion() {
     qIndex++;
-    if (qIndex < quizQuestions.length) {
-        renderQuizQuestion();
-    } else {
+    if (qIndex < quizQuestions.length) renderQuizQuestion();
+    else {
         document.getElementById('quiz-container').style.display = 'none';
         document.getElementById('quiz-result').style.display = 'block';
-        const pct = Math.round((qScore / quizQuestions.length) * 100);
-        document.getElementById('final-score-text').textContent = `તમારો સ્કોર: ${qScore} / ${quizQuestions.length} (${pct}%)`;
-        let grade = pct >= 80 ? '🏆 ઉત્કૃષ્ટ દેખાવ (A+ ગ્રેડ) — I.T.I. પરીક્ષા માટે સંપૂર્ણ તૈયાર!'
-                  : pct >= 50 ? '👍 સારો પ્રયાસ (B ગ્રેડ) — સિમ્યુલેટરમાં વધુ પ્રેક્ટિસ કરો.'
-                  : '📚 વધુ અભ્યાસની જરૂર છે — ફરીથી દરેક ટેબનો અભ્યાસ કરો.';
-        document.getElementById('final-grade-text').textContent = grade;
+        document.getElementById('final-score-text').textContent = `સ્કોર: ${qScore} / ${quizQuestions.length}`;
+        document.getElementById('final-grade-text').textContent = qScore >= 7 ? '🏆 ઉત્કૃષ્ટ!' : '👍 સારો પ્રયાસ!';
     }
 }
 
 function mainLoop() {
-    try {
-        if (currentTab === 0) drawOhmCanvas();
-        else if (currentTab === 1) drawAcDcCanvas();
-        else if (currentTab === 2) drawCircuit5Canvas();
-        else if (currentTab === 3) drawSpCanvas();
-        else if (currentTab === 4) drawCar3DCanvas();
-    } catch (err) {
-        console.error('Animation error:', err);
-    }
+    if (currentTab === 0) drawOhmCanvas();
+    else if (currentTab === 1) drawAcDcCanvas();
+    else if (currentTab === 2) drawCircuit5Canvas();
+    else if (currentTab === 3) drawSpCanvas();
+    else if (currentTab === 4) drawCar3DCanvas();
     requestAnimationFrame(mainLoop);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
     setOhmSolve('I');
     startNewQuiz();
-    resizeAllCanvases();
+    document.querySelectorAll('canvas').forEach(measureCanvas);
     requestAnimationFrame(mainLoop);
 });
 </script>
