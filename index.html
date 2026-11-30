@@ -27,6 +27,7 @@
             color: var(--text-main);
             line-height: 1.5;
             padding-bottom: 40px;
+            overflow-x: hidden;
         }
         header {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
@@ -124,7 +125,14 @@
         canvas {
             display: block;
             width: 100%;
+            max-width: 100%;
         }
+        #canvas-ohm { height: 310px; }
+        #canvas-acdc { height: 380px; }
+        #canvas-circuit5 { height: 410px; }
+        #canvas-sp { height: 480px; }
+        #canvas-car3d { height: 420px; }
+
         .controls-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -292,7 +300,7 @@
             </div>
 
             <div class="canvas-box">
-                <canvas id="canvas-ohm" height="320"></canvas>
+                <canvas id="canvas-ohm" data-fixed-h="310"></canvas>
             </div>
 
             <div class="controls-grid">
@@ -328,7 +336,7 @@
                 <strong>DC કરન્ટ (0 Hz):</strong> હંમેશા એક જ દિશામાં વહે છે (બેટરી સપ્લાય), તેથી તેનો ગ્રાફ સીધી રેખા આવે છે.
             </p>
             <div class="canvas-box">
-                <canvas id="canvas-acdc" height="400"></canvas>
+                <canvas id="canvas-acdc" data-fixed-h="380"></canvas>
             </div>
         </div>
     </section>
@@ -345,7 +353,7 @@
             </div>
 
             <div class="canvas-box">
-                <canvas id="canvas-circuit5" height="430"></canvas>
+                <canvas id="canvas-circuit5" data-fixed-h="410"></canvas>
             </div>
 
             <div class="controls-grid">
@@ -389,7 +397,7 @@
                 <strong>સમાંતર (Parallel):</strong> એક બલ્બ ઉડે તો પણ બીજો બલ્બ પૂર્ણ પ્રકાશ (12V) સાથે ચાલુ રહે.
             </p>
             <div class="canvas-box">
-                <canvas id="canvas-sp" height="520"></canvas>
+                <canvas id="canvas-sp" data-fixed-h="480"></canvas>
             </div>
         </div>
     </section>
@@ -407,7 +415,7 @@
             </div>
 
             <div class="canvas-box">
-                <canvas id="canvas-car3d" height="440"></canvas>
+                <canvas id="canvas-car3d" data-fixed-h="420"></canvas>
             </div>
 
             <div class="controls-grid">
@@ -475,20 +483,29 @@
 <script>
 let currentTab = 0;
 const canvasDims = {};
+let lastKnownWidth = 0;
+let resizeTimer = null;
 
 function switchTab(idx) {
     currentTab = idx;
     document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
     document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
-    measureCanvas(document.querySelectorAll('canvas')[idx]);
+    const canvases = document.querySelectorAll('canvas');
+    if (canvases[idx]) measureCanvas(canvases[idx], true);
 }
 
-function measureCanvas(canvas) {
+function measureCanvas(canvas, force = false) {
     if (!canvas || !canvas.parentElement) return null;
     const rect = canvas.parentElement.getBoundingClientRect();
-    const w = Math.max(Math.floor(rect.width || window.innerWidth - 28), 300);
-    const h = parseInt(canvas.getAttribute('height')) || 340;
+    const rawW = rect.width || document.documentElement.clientWidth - 28;
+    const w = Math.max(280, Math.min(1060, Math.floor(rawW)));
+    const h = parseInt(canvas.getAttribute('data-fixed-h'), 10) || 340;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const prev = canvasDims[canvas.id];
+    if (!force && prev && prev.w === w && prev.h === h && prev.dpr === dpr) {
+        return prev;
+    }
 
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
@@ -499,16 +516,23 @@ function measureCanvas(canvas) {
 function getCanvasCtx(id) {
     const canvas = document.getElementById(id);
     if (!canvas) return null;
-    if (!canvasDims[id]) measureCanvas(canvas);
-    const d = canvasDims[id];
-    if (!d) return null;
+    let d = canvasDims[id];
+    if (!d) d = measureCanvas(canvas, true);
+    if (!d || d.w < 100 || d.h < 100) return null;
     const ctx = canvas.getContext('2d');
     ctx.setTransform(d.dpr, 0, 0, d.dpr, 0, 0);
     return { ctx, w: d.w, h: d.h };
 }
 
 window.addEventListener('resize', () => {
-    document.querySelectorAll('canvas').forEach(measureCanvas);
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+        const curW = document.documentElement.clientWidth;
+        if (Math.abs(curW - lastKnownWidth) > 12) {
+            lastKnownWidth = curW;
+            document.querySelectorAll('canvas').forEach(c => measureCanvas(c, false));
+        }
+    }, 250);
 });
 
 // TAB 1: OHM'S LAW
@@ -606,16 +630,17 @@ function drawOhmCanvas() {
     const g = getCanvasCtx('canvas-ohm');
     if (!g) return;
     const { ctx, w, h } = g;
+    ctx.save();
     ctx.clearRect(0, 0, w, h);
 
-    const padX = Math.max(42, w * 0.13);
-    const leftX = padX, rightX = w - padX, topY = 62, botY = h - 54;
+    const padX = Math.max(42, Math.min(90, w * 0.13));
+    const leftX = padX, rightX = w - padX, topY = 58, botY = h - 50;
 
     ctx.strokeStyle = '#b45309';
-    ctx.lineWidth = 9;
+    ctx.lineWidth = 8;
     ctx.strokeRect(leftX, topY, rightX - leftX, botY - topY);
     ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 3.5;
+    ctx.lineWidth = 3;
     ctx.strokeRect(leftX, topY, rightX - leftX, botY - topY);
 
     ohmPhase = (ohmPhase + Math.min(ohmI * 0.004, 0.035)) % 1;
@@ -631,38 +656,38 @@ function drawOhmCanvas() {
     ctx.fillStyle = '#1e293b';
     ctx.strokeStyle = '#64748b';
     ctx.lineWidth = 2;
-    ctx.fillRect(leftX - 30, midY - 42, 60, 84);
-    ctx.strokeRect(leftX - 30, midY - 42, 60, 84);
+    ctx.fillRect(leftX - 28, midY - 38, 56, 76);
+    ctx.strokeRect(leftX - 28, midY - 38, 56, 76);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px sans-serif';
+    ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('બેટરી', leftX, midY - 10);
+    ctx.fillText('બેટરી', leftX, midY - 8);
     ctx.fillStyle = '#f87171';
     ctx.fillText((ohmPractice && ohmSolve === 'V') ? '??? V' : ohmV + 'V', leftX, midY + 12);
 
     const midX = (leftX + rightX) / 2;
     ctx.fillStyle = '#090d16';
-    ctx.fillRect(midX - 50, topY - 14, 100, 28);
+    ctx.fillRect(midX - 46, topY - 13, 92, 26);
     ctx.beginPath();
     ctx.strokeStyle = '#fbbf24';
     ctx.lineWidth = 3;
-    ctx.moveTo(midX - 45, topY);
-    for (let k = 0; k < 6; k++) ctx.lineTo(midX - 36 + k * 14, topY + (k % 2 === 0 ? -10 : 10));
-    ctx.lineTo(midX + 45, topY);
+    ctx.moveTo(midX - 42, topY);
+    for (let k = 0; k < 6; k++) ctx.lineTo(midX - 34 + k * 13.5, topY + (k % 2 === 0 ? -9 : 9));
+    ctx.lineTo(midX + 42, topY);
     ctx.stroke();
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('R: ' + ((ohmPractice && ohmSolve === 'R') ? '???' : ohmR + ' Ω'), midX, topY - 20);
+    ctx.fillText('R: ' + ((ohmPractice && ohmSolve === 'R') ? '???' : ohmR + ' Ω'), midX, topY - 19);
 
     const brightness = Math.min(1, (ohmV * ohmI) / 72);
     if (brightness > 0.05) {
         ctx.beginPath();
-        ctx.arc(rightX, midY, 44 + brightness * 20, 0, Math.PI * 2);
+        ctx.arc(rightX, midY, 40 + brightness * 18, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(253, 224, 71, ${0.3 * brightness})`;
         ctx.fill();
     }
     ctx.beginPath();
-    ctx.arc(rightX, midY, 24, 0, Math.PI * 2);
+    ctx.arc(rightX, midY, 22, 0, Math.PI * 2);
     ctx.fillStyle = brightness > 0.1 ? '#facc15' : '#1e293b';
     ctx.fill();
     ctx.strokeStyle = '#eab308';
@@ -673,7 +698,7 @@ function drawOhmCanvas() {
     ctx.fillText('લોડ', rightX, midY + 4);
 
     ctx.beginPath();
-    ctx.arc(midX, botY, 22, 0, Math.PI * 2);
+    ctx.arc(midX, botY, 20, 0, Math.PI * 2);
     ctx.fillStyle = '#064e3b';
     ctx.fill();
     ctx.strokeStyle = '#10b981';
@@ -683,18 +708,19 @@ function drawOhmCanvas() {
     ctx.font = 'bold 11px sans-serif';
     ctx.fillText((ohmPractice && ohmSolve === 'I') ? '??? A' : ohmI + 'A', midX, botY + 4);
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText('એમીટર (Series)', midX, botY + 36);
+    ctx.fillText('એમીટર (Series)', midX, botY + 34);
+    ctx.restore();
 }
 
 function getRectPoint(x1, y1, x2, y2, t) {
-    const w = x2 - x1, h = y2 - y1;
-    let d = t * 2 * (w + h);
-    if (d < w) return { x: x1 + d, y: y2 };
-    d -= w;
-    if (d < h) return { x: x2, y: y2 - d };
-    d -= h;
-    if (d < w) return { x: x2 - d, y: y1 };
-    d -= w;
+    const rw = Math.max(10, x2 - x1), rh = Math.max(10, y2 - y1);
+    let d = t * 2 * (rw + rh);
+    if (d < rw) return { x: x1 + d, y: y2 };
+    d -= rw;
+    if (d < rh) return { x: x2, y: y2 - d };
+    d -= rh;
+    if (d < rw) return { x: x2 - d, y: y1 };
+    d -= rw;
     return { x: x1, y: y1 + d };
 }
 
@@ -714,6 +740,7 @@ function drawAcDcCanvas() {
     const g = getCanvasCtx('canvas-acdc');
     if (!g) return;
     const { ctx, w, h } = g;
+    ctx.save();
     ctx.clearRect(0, 0, w, h);
 
     if (!acPaused) acPhase += 0.04 * acSpeed;
@@ -726,36 +753,36 @@ function drawAcDcCanvas() {
     ctx.lineTo(w, halfH);
     ctx.stroke();
 
-    // AC Top
     ctx.fillStyle = '#38bdf8';
     ctx.font = 'bold 13px sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('૧. AC કરન્ટ સાઇન વેવ (50 Hz) — દિશા બદલાય છે', 14, 24);
 
-    const wLeft = 18, wRight = Math.min(w * 0.56, w - 140), acMid = halfH * 0.56;
+    const wLeft = 18, wRight = Math.max(120, Math.min(w * 0.56, w - 130)), acMid = halfH * 0.56;
     ctx.beginPath();
     ctx.strokeStyle = '#0ea5e9';
     ctx.lineWidth = 3;
     for (let x = wLeft; x <= wRight; x += 3) {
-        const y = acMid - Math.sin(((x - wLeft) / (wRight - wLeft)) * Math.PI * 4 - acPhase) * 38;
+        const y = acMid - Math.sin(((x - wLeft) / (wRight - wLeft)) * Math.PI * 4 - acPhase) * 36;
         if (x === wLeft) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
 
-    const wireX1 = wRight + 18, wireX2 = w - 18;
-    ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 10;
-    ctx.beginPath(); ctx.moveTo(wireX1, acMid); ctx.lineTo(wireX2, acMid); ctx.stroke();
+    const wireX1 = Math.min(wRight + 18, w - 90), wireX2 = w - 18;
+    if (wireX2 > wireX1 + 20) {
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(wireX1, acMid); ctx.lineTo(wireX2, acMid); ctx.stroke();
 
-    const osc = Math.sin(acPhase) * 10;
-    for (let i = 0; i < 4; i++) {
-        ctx.beginPath();
-        ctx.arc(wireX1 + 16 + i * ((wireX2 - wireX1 - 32) / 3) + osc, acMid, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#38bdf8';
-        ctx.fill();
+        const osc = Math.sin(acPhase) * 8;
+        for (let i = 0; i < 4; i++) {
+            ctx.beginPath();
+            ctx.arc(wireX1 + 14 + i * ((wireX2 - wireX1 - 28) / 3) + osc, acMid, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fill();
+        }
     }
 
-    // DC Bottom
     const dcMid = halfH + halfH * 0.56;
     ctx.fillStyle = '#fbbf24';
     ctx.fillText('૨. DC કરન્ટ (0 Hz, 12V/24V) — એક જ દિશામાં વહે છે', 14, halfH + 24);
@@ -764,17 +791,20 @@ function drawAcDcCanvas() {
     ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.moveTo(wLeft, dcMid - 14); ctx.lineTo(wRight, dcMid - 14); ctx.stroke();
 
-    ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 10;
-    ctx.beginPath(); ctx.moveTo(wireX1, dcMid); ctx.lineTo(wireX2, dcMid); ctx.stroke();
+    if (wireX2 > wireX1 + 20) {
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(wireX1, dcMid); ctx.lineTo(wireX2, dcMid); ctx.stroke();
 
-    const shift = (acPhase * 10) % ((wireX2 - wireX1 - 16) / 4);
-    for (let i = 0; i < 4; i++) {
-        ctx.beginPath();
-        ctx.arc(wireX1 + 10 + i * ((wireX2 - wireX1 - 16) / 4) + shift, dcMid, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#fbbf24';
-        ctx.fill();
+        const shift = (acPhase * 10) % ((wireX2 - wireX1 - 16) / 4);
+        for (let i = 0; i < 4; i++) {
+            ctx.beginPath();
+            ctx.arc(wireX1 + 10 + i * ((wireX2 - wireX1 - 16) / 4) + shift, dcMid, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fill();
+        }
     }
+    ctx.restore();
 }
 
 // TAB 3: 5 PARTS & FUSE
@@ -801,7 +831,7 @@ function setFuseRating(r) {
     repairCircuit5();
 }
 function updateC5Volt() {
-    c5Volts = parseInt(document.getElementById('c5-volt-slider').value);
+    c5Volts = parseInt(document.getElementById('c5-volt-slider').value, 10);
     document.getElementById('c5-volt-lbl').textContent = c5Volts + ' V';
 }
 function triggerShortCircuit() { isShorted = true; }
@@ -811,6 +841,7 @@ function drawCircuit5Canvas() {
     const g = getCanvasCtx('canvas-circuit5');
     if (!g) return;
     const { ctx, w, h } = g;
+    ctx.save();
     ctx.clearRect(0, 0, w, h);
 
     let current = isShorted ? 50 : (c5Volts / 4);
@@ -832,7 +863,7 @@ function drawCircuit5Canvas() {
     else msg += `${current.toFixed(1)} A | ${flowTheory === 'electron' ? 'ઇલેક્ટ્રોન (- થી +)' : 'પરંપરાગત (+ થી -)'}`;
     ctx.fillText(msg, 18, 35);
 
-    const lx = 44, rx = w - 44, ty = 115, by = h - 72, midX = (lx + rx) / 2, midY = (ty + by) / 2;
+    const lx = 40, rx = w - 40, ty = 110, by = h - 65, midX = (lx + rx) / 2, midY = (ty + by) / 2;
 
     if (assemblyStep >= 5) {
         ctx.strokeStyle = wireBurned ? '#450a0a' : '#d97706';
@@ -856,41 +887,42 @@ function drawCircuit5Canvas() {
     }
 
     if (assemblyStep >= 1) {
-        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(lx - 28, midY - 38, 56, 76);
+        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(lx - 26, midY - 36, 52, 72);
         ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('૧. સોર્સ', lx, midY - 6); ctx.fillText(c5Volts + 'V', lx, midY + 12);
     }
     if (assemblyStep >= 2) {
         const fx = lx + (rx - lx) * 0.28;
-        ctx.fillStyle = '#7f1d1d'; ctx.fillRect(fx - 36, ty - 16, 72, 32);
+        ctx.fillStyle = '#7f1d1d'; ctx.fillRect(fx - 34, ty - 15, 68, 30);
         ctx.strokeStyle = fuseBlown ? '#ef4444' : '#fde047'; ctx.lineWidth = 3;
         ctx.beginPath();
-        if (fuseBlown) { ctx.moveTo(fx - 26, ty); ctx.lineTo(fx - 6, ty - 6); ctx.moveTo(fx + 6, ty + 6); ctx.lineTo(fx + 26, ty); }
-        else { ctx.moveTo(fx - 26, ty); ctx.lineTo(fx + 26, ty); }
+        if (fuseBlown) { ctx.moveTo(fx - 24, ty); ctx.lineTo(fx - 6, ty - 6); ctx.moveTo(fx + 6, ty + 6); ctx.lineTo(fx + 24, ty); }
+        else { ctx.moveTo(fx - 24, ty); ctx.lineTo(fx + 24, ty); }
         ctx.stroke();
         ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 11px sans-serif';
-        ctx.fillText(fuseRating === 0 ? '૨. ફ્યુઝ નથી' : `૨. ફ્યુઝ ${fuseRating}A`, fx, ty - 22);
+        ctx.fillText(fuseRating === 0 ? '૨. ફ્યુઝ નથી' : `૨. ફ્યુઝ ${fuseRating}A`, fx, ty - 20);
     }
     if (assemblyStep >= 3) {
         const sx = lx + (rx - lx) * 0.72;
-        ctx.fillStyle = '#78350f'; ctx.fillRect(sx - 36, ty - 16, 72, 32);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(sx - 34, ty - 15, 68, 30);
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(sx - 20, ty);
-        if (mainSwitchOn) ctx.lineTo(sx + 20, ty); else ctx.lineTo(sx + 16, ty - 14);
+        ctx.beginPath(); ctx.moveTo(sx - 18, ty);
+        if (mainSwitchOn) ctx.lineTo(sx + 18, ty); else ctx.lineTo(sx + 14, ty - 13);
         ctx.stroke();
         ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px sans-serif';
-        ctx.fillText(`૩. સ્વીચ`, sx, ty - 22);
+        ctx.fillText(`૩. સ્વીચ`, sx, ty - 20);
     }
     if (assemblyStep >= 4) {
-        ctx.beginPath(); ctx.arc(rx, midY, 26, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(rx, midY, 24, 0, Math.PI * 2);
         ctx.fillStyle = activeFlow ? '#facc15' : '#1e293b'; ctx.fill();
         ctx.strokeStyle = '#eab308'; ctx.lineWidth = 3; ctx.stroke();
         ctx.fillStyle = activeFlow ? '#000' : '#fff'; ctx.font = 'bold 11px sans-serif';
         ctx.fillText('૪. લોડ', rx, midY + 4);
     }
+    ctx.restore();
 }
 
-// TAB 4: SERIES & PARALLEL (Vertical stack so nothing clips on mobile)
+// TAB 4: SERIES & PARALLEL
 let spFault = false, spPhase = 0;
 function toggleSpFault() {
     spFault = !spFault;
@@ -903,20 +935,19 @@ function drawSpCanvas() {
     const g = getCanvasCtx('canvas-sp');
     if (!g) return;
     const { ctx, w, h } = g;
+    ctx.save();
     ctx.clearRect(0, 0, w, h);
 
     spPhase = (spPhase + 0.008) % 1;
     const halfH = h / 2;
 
-    // Divider
     ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(10, halfH); ctx.lineTo(w - 10, halfH); ctx.stroke();
 
-    // TOP: SERIES
     ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('૧. શ્રેણી સર્કિટ (Series — એક બલ્બ ઉડે તો બધું બંધ)', 16, 24);
+    ctx.fillText('૧. શ્રેણી સર્કિટ (Series — એક બલ્બ ઉડે તો બધું બંધ)', 14, 24);
 
-    const sx1 = 36, sx2 = w - 36, sy1 = 56, sy2 = halfH - 34;
+    const sx1 = 32, sx2 = w - 32, sy1 = 54, sy2 = halfH - 28;
     ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 4;
     ctx.strokeRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
 
@@ -932,12 +963,11 @@ function drawSpCanvas() {
         }
     }
 
-    // BOTTOM: PARALLEL
     const pBase = halfH;
     ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('૨. સમાંતર સર્કિટ (Parallel — બલ્બ-૧ ઉડે તો પણ બલ્બ-૨ ચાલુ)', 16, pBase + 24);
+    ctx.fillText('૨. સમાંતર સર્કિટ (Parallel — બલ્બ-૧ ઉડે તો પણ બલ્બ-૨ ચાલુ)', 14, pBase + 24);
 
-    const px1 = 36, px2 = w - 36, py1 = pBase + 56, py2 = h - 30;
+    const px1 = 32, px2 = w - 32, py1 = pBase + 54, py2 = h - 26;
     const br1 = px1 + (px2 - px1) * 0.52;
     ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4;
     ctx.strokeRect(px1, py1, px2 - px1, py2 - py1);
@@ -952,25 +982,26 @@ function drawSpCanvas() {
         ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
         ctx.fillStyle = '#fbbf24'; ctx.fill();
     }
+    ctx.restore();
 }
 
 function drawBulbNode(ctx, x, y, isOn, tag) {
     if (isOn) {
-        ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(250, 204, 21, 0.28)'; ctx.fill();
     }
-    ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2);
     ctx.fillStyle = isOn ? '#facc15' : '#1e293b'; ctx.fill();
     ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(tag, x, y + 24);
+    ctx.fillText(tag, x, y + 22);
 }
 
 // TAB 5: 3D CAR WIRING
 let carRotY = -0.55, carRotX = 0.35, carZoom = 1.0, isDraggingCar = false, lastX = 0, lastY = 0;
 let hornPressed = false, headlightOn = false, poleType = 'single', earthFault = false, carPhase = 0, audioCtx = null, hornOsc = null;
 
-function zoomCar(d) { carZoom = Math.min(1.5, Math.max(0.7, carZoom + d)); }
+function zoomCar(d) { carZoom = Math.min(1.4, Math.max(0.75, carZoom + d)); }
 function resetCarView() { carRotY = -0.55; carRotX = 0.35; carZoom = 1.0; }
 function toggleHeadlight() {
     headlightOn = !headlightOn;
@@ -1013,7 +1044,7 @@ window.addEventListener('mouseup', () => isDraggingCar = false);
 window.addEventListener('mousemove', e => {
     if (!isDraggingCar) return;
     carRotY += (e.clientX - lastX) * 0.01;
-    carRotX = Math.max(0.1, Math.min(1.1, carRotX + (e.clientY - lastY) * 0.01));
+    carRotX = Math.max(0.1, Math.min(1.05, carRotX + (e.clientY - lastY) * 0.01));
     lastX = e.clientX; lastY = e.clientY;
 });
 carEl.addEventListener('touchstart', e => {
@@ -1021,8 +1052,8 @@ carEl.addEventListener('touchstart', e => {
 }, { passive: true });
 carEl.addEventListener('touchmove', e => {
     if (!isDraggingCar || e.touches.length !== 1) return;
-    carRotY += (e.touches[0].clientX - lastX) * 0.012;
-    carRotX = Math.max(0.1, Math.min(1.1, carRotX + (e.touches[0].clientY - lastY) * 0.012));
+    carRotY += (e.touches[0].clientX - lastX) * 0.01;
+    carRotX = Math.max(0.1, Math.min(1.05, carRotX + (e.touches[0].clientY - lastY) * 0.01));
     lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
 }, { passive: true });
 carEl.addEventListener('touchend', () => isDraggingCar = false);
@@ -1048,16 +1079,17 @@ function drawCar3DCanvas() {
     const g = getCanvasCtx('canvas-car3d');
     if (!g) return;
     const { ctx, w, h } = g;
+    ctx.save();
     ctx.clearRect(0, 0, w, h);
 
     carPhase = (carPhase + 0.025) % 1;
-    const cx = w / 2, cy = h / 2 + 18, scale = Math.min(w, h) / 340 * carZoom;
+    const cx = w / 2, cy = h / 2 + 16, scale = Math.min(w, h) / 340 * carZoom;
 
-    drawLine3D(ctx, [[-130, 20, -50], [130, 20, -50], [130, 20, 50], [-130, 20, 50], [-130, 20, -50]], earthFault ? '#7f1d1d' : '#64748b', 5, cx, cy, scale);
-    drawLine3D(ctx, [[-75, 20, -45], [-40, -50, -42], [50, -50, -42], [85, 20, -45]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
-    drawLine3D(ctx, [[-75, 20, 45], [-40, -50, 42], [50, -50, 42], [85, 20, 45]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
+    drawLine3D(ctx, [[-120, 20, -45], [120, 20, -45], [120, 20, 45], [-120, 20, 45], [-120, 20, -45]], earthFault ? '#7f1d1d' : '#64748b', 5, cx, cy, scale);
+    drawLine3D(ctx, [[-70, 20, -40], [-35, -45, -38], [45, -45, -38], [80, 20, -40]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
+    drawLine3D(ctx, [[-70, 20, 40], [-35, -45, 38], [45, -45, 38], [80, 20, 40]], 'rgba(148,163,184,0.35)', 2, cx, cy, scale);
 
-    const bat = [70, 0, -30], fuse = [90, -5, 0], horn = [128, 10, -22], lamp = [128, 5, 32], steer = [22, -28, -22], earth = [80, 20, -50];
+    const bat = [65, 0, -28], fuse = [85, -5, 0], horn = [118, 10, -20], lamp = [118, 5, 30], steer = [20, -25, -20], earth = [75, 20, -45];
 
     drawLine3D(ctx, [bat, fuse, horn], '#ef4444', 3, cx, cy, scale);
     drawLine3D(ctx, [fuse, lamp], '#ef4444', 3, cx, cy, scale);
@@ -1066,17 +1098,17 @@ function drawCar3DCanvas() {
     if (poleType === 'single') {
         drawLine3D(ctx, [bat, earth], earthFault ? '#ef4444' : '#10b981', 3.5, cx, cy, scale, earthFault);
     } else {
-        drawLine3D(ctx, [lamp, [85, 15, 32], bat], '#3b82f6', 3, cx, cy, scale);
+        drawLine3D(ctx, [lamp, [80, 15, 30], bat], '#3b82f6', 3, cx, cy, scale);
     }
 
     const lampActive = headlightOn && (!earthFault || poleType === 'double');
     if (lampActive) {
         const pL = project3D(lamp[0], lamp[1], lamp[2], cx, cy, scale);
-        const pB = project3D(lamp[0] + 85, lamp[1] + 8, lamp[2], cx, cy, scale);
+        const pB = project3D(lamp[0] + 75, lamp[1] + 8, lamp[2], cx, cy, scale);
         const grad = ctx.createLinearGradient(pL.x, pL.y, pB.x, pB.y);
         grad.addColorStop(0, 'rgba(254,240,138,0.8)'); grad.addColorStop(1, 'rgba(254,240,138,0)');
         ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.moveTo(pL.x, pL.y - 5); ctx.lineTo(pB.x, pB.y - 28); ctx.lineTo(pB.x, pB.y + 28); ctx.lineTo(pL.x, pL.y + 5); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(pL.x, pL.y - 5); ctx.lineTo(pB.x, pB.y - 24); ctx.lineTo(pB.x, pB.y + 24); ctx.lineTo(pL.x, pL.y + 5); ctx.fill();
     }
 
     drawNode3D(ctx, bat, '#1d4ed8', '12V બેટરી', cx, cy, scale);
@@ -1085,14 +1117,15 @@ function drawCar3DCanvas() {
     drawNode3D(ctx, lamp, lampActive ? '#facc15' : '#475569', 'હેડલાઈટ', cx, cy, scale);
     drawNode3D(ctx, steer, '#334155', 'સ્વીચ', cx, cy, scale);
     if (poleType === 'single') drawNode3D(ctx, earth, earthFault ? '#ef4444' : '#10b981', earthFault ? '❌ અર્થ કટ' : 'ચેસીસ અર્થ', cx, cy, scale);
+    ctx.restore();
 }
 
 function drawNode3D(ctx, pos, color, label, cx, cy, scale) {
     const p = project3D(pos[0], pos[1], pos[2], cx, cy, scale);
-    ctx.beginPath(); ctx.arc(p.x, p.y, 8 * scale, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(p.x, p.y, 7.5 * scale, 0, Math.PI * 2);
     ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
     ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-    ctx.fillText(label, p.x, p.y - 16 * scale);
+    ctx.fillText(label, p.x, p.y - 14 * scale);
 }
 
 // TAB 6: MCQ QUIZ
@@ -1162,18 +1195,21 @@ function nextQuizQuestion() {
 }
 
 function mainLoop() {
-    if (currentTab === 0) drawOhmCanvas();
-    else if (currentTab === 1) drawAcDcCanvas();
-    else if (currentTab === 2) drawCircuit5Canvas();
-    else if (currentTab === 3) drawSpCanvas();
-    else if (currentTab === 4) drawCar3DCanvas();
+    try {
+        if (currentTab === 0) drawOhmCanvas();
+        else if (currentTab === 1) drawAcDcCanvas();
+        else if (currentTab === 2) drawCircuit5Canvas();
+        else if (currentTab === 3) drawSpCanvas();
+        else if (currentTab === 4) drawCar3DCanvas();
+    } catch (e) {}
     requestAnimationFrame(mainLoop);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    lastKnownWidth = document.documentElement.clientWidth;
     setOhmSolve('I');
     startNewQuiz();
-    document.querySelectorAll('canvas').forEach(measureCanvas);
+    document.querySelectorAll('canvas').forEach(c => measureCanvas(c, true));
     requestAnimationFrame(mainLoop);
 });
 </script>
